@@ -164,17 +164,19 @@ body.logged-out .workspace{grid-template-columns:1fr}body.logged-out main{paddin
 /* Modais pertencem à superfície do aplicativo, inclusive na prévia de telefone. */
 .app{position:relative}
 #modal-root{position:absolute;inset:0;z-index:20;pointer-events:none}
-.modal-overlay{position:absolute;pointer-events:auto;-webkit-backdrop-filter:blur(5px)}
+.modal-overlay{position:absolute;pointer-events:auto;background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;animation:none;isolation:isolate}
+.modal-overlay::before{content:'';position:absolute;inset:0;z-index:-1;background:rgb(var(--color-blue-950-rgb) / .3);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);animation:scrim-in .48s ease-in-out both}
+@keyframes scrim-in{from{opacity:0}to{opacity:1}}
 .modal-body{min-width:0}
 @container (max-width:700px){
   .modal-overlay{padding:0;align-items:flex-end}
-  .modal{max-width:100%;max-height:92%;border-radius:28px 28px 0 0;padding:26px 24px max(28px,env(safe-area-inset-bottom));animation:sheet-rise .32s cubic-bezier(.22,.8,.22,1)}
+  .modal{max-width:100%;max-height:92%;border-radius:28px 28px 0 0;padding:26px 24px max(28px,env(safe-area-inset-bottom));animation:sheet-rise .68s cubic-bezier(.4,0,.2,1) both;will-change:transform}
   .modal-head h2{font-size:23px;line-height:1.35;letter-spacing:-.8px}
   .modal-head{margin-bottom:22px}
   .modal-close{width:42px;height:42px;flex:none}
   .modal.menu-sheet{
     height:calc(100% - max(44px,env(safe-area-inset-top) + 12px));max-height:calc(100% - max(44px,env(safe-area-inset-top) + 12px));border-radius:30px 30px 0 0;
-    animation:menu-rise .58s cubic-bezier(.2,.65,.25,1);
+    animation:sheet-rise .68s cubic-bezier(.4,0,.2,1) both;
     display:flex;flex-direction:column;overflow:hidden;
     padding:13px 22px max(24px,env(safe-area-inset-bottom));
     background:var(--color-neutral-50);
@@ -191,8 +193,7 @@ body.logged-out .workspace{grid-template-columns:1fr}body.logged-out main{paddin
   .menu-sheet .menu-tile:active{background:var(--lavender)}
   .modal-actions{flex-wrap:wrap}
 }
-@keyframes menu-rise{from{transform:translateY(100%)}to{transform:translateY(0)}}
-@keyframes sheet-rise{from{opacity:.6;transform:translateY(100%)}to{opacity:1;transform:translateY(0)}}
+@keyframes sheet-rise{from{transform:translate3d(0,100%,0)}to{transform:translate3d(0,0,0)}}
 /* Destaques: rolagem nativa por toque, arraste com mouse e controles de teclado. */
 .hero-carousel{min-width:0;max-width:100%}
 .hero-track{display:flex;gap:14px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;position:relative;cursor:grab;border-radius:var(--radius);touch-action:pan-x pan-y}
@@ -287,7 +288,7 @@ main{overscroll-behavior-y:contain}
 .update-notice{display:flex;gap:12px;align-items:center;justify-content:space-between;flex:none;padding:11px 20px;background:var(--color-blue-50);color:var(--color-blue-800);font-size:12px}
 .update-notice button{padding:8px 12px;border-radius:999px;background:var(--blue);color:white;font-weight:700}
 </style>
-  <meta name="csfx-build" content="332f8d053ded13fb3b20">
+  <meta name="csfx-build" content="9aed3205c5c1fa615d93">
 </head>
 <body class="compact">
   <div class="app" id="app"><div class="workspace">
@@ -475,7 +476,7 @@ function match(value,q){return value.normalize('NFD').replace(/\p{Diacritic}/gu,
 function go(page,detail='',push=true){clearTimeout(searchTimer);closeModal();state.page=renders[page]?page:'home';state.detail=detail;state.search='';if(push){let hash='#/'+state.page+(detail?'/'+encodeURIComponent(detail):'');if(location.hash!==hash)history.pushState(null,'',hash)}render();$('#main').scrollTop=0;$('#main').focus({preventScroll:true})}
 function render(){document.body.classList.remove('logged-out');if(!state.session){renderLogin();return}$('#sidebar').style.display='';$('#topbar').style.display='';$('#bottom-nav').style.display='';shell();$('#main').innerHTML='<div class="content">'+(renders[state.page]||home)()+'</div>';document.title='CSFX · '+(titles[state.page]||'Início');if(state.page==='home')initHeroCarousel();if(state.page==='conversation'){let m=$('#chat-messages');if(m)m.scrollTop=m.scrollHeight}}
 let returnFocus=null;
-function modal(title,body,wide=false,kind=''){if(!$('.modal'))returnFocus=document.activeElement;$('#modal-root').innerHTML=`<div class="modal-overlay"><section class="modal ${wide?'wide':''} ${kind}" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabindex="-1"><div class="modal-head"><h2 id="modal-title">${title}</h2><button class="modal-close" data-action="close-modal" aria-label="Fechar">${icon('close')}</button></div><div class="modal-body">${body}</div></section></div>`;document.body.classList.add('modal-open');$('.workspace').inert=true;$('.modal').focus()}
+function modal(title,body,wide=false,kind=''){if(!$('.modal'))returnFocus=document.activeElement;$('#modal-root').innerHTML=`<div class="modal-overlay"><section class="modal ${wide?'wide':''} ${kind}" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabindex="-1"><div class="modal-head"><h2 id="modal-title">${title}</h2><button class="modal-close" data-action="close-modal" aria-label="Fechar">${icon('close')}</button></div><div class="modal-body">${body}</div></section></div>`;document.body.classList.add('modal-open');$('.workspace').inert=true;$('.modal').focus({preventScroll:true})}
 function closeModal(){$('#modal-root').innerHTML='';document.body.classList.remove('modal-open');$('.workspace').inert=false;if(returnFocus?.isConnected)returnFocus.focus({preventScroll:true});returnFocus=null}
 let toastTimeout;
 function toast(text){$('#toast').textContent=text;$('#toast').classList.add('show');clearTimeout(toastTimeout);toastTimeout=setTimeout(()=>$('#toast').classList.remove('show'),3300)}
