@@ -1,0 +1,692 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#016eae"><meta name="description" content="Uma nova experiência entre família e escola. Protótipo navegável CSFX com dados fictícios.">
+  <title>CSFX · Mais perto</title><style>/* Gerado de design-system/tokens.json. Use npm run build. */
+:root {
+  --color-blue-50: #f5f9fc;
+  --color-blue-50-rgb: 245 249 252;
+  --color-blue-100: #e6f0f7;
+  --color-blue-100-rgb: 230 240 247;
+  --color-blue-200: #c7dfed;
+  --color-blue-200-rgb: 199 223 237;
+  --color-blue-300: #99c5df;
+  --color-blue-300-rgb: 153 197 223;
+  --color-blue-400: #579fca;
+  --color-blue-400-rgb: 87 159 202;
+  --color-blue-500: #016eae;
+  --color-blue-500-rgb: 1 110 174;
+  --color-blue-600: #015f96;
+  --color-blue-600-rgb: 1 95 150;
+  --color-blue-700: #014f7d;
+  --color-blue-700-rgb: 1 79 125;
+  --color-blue-800: #013f63;
+  --color-blue-800-rgb: 1 63 99;
+  --color-blue-900: #002d47;
+  --color-blue-900-rgb: 0 45 71;
+  --color-blue-950: #001e2f;
+  --color-blue-950-rgb: 0 30 47;
+  --color-red-50: #fef8f7;
+  --color-red-50-rgb: 254 248 247;
+  --color-red-100: #fdeeec;
+  --color-red-100-rgb: 253 238 236;
+  --color-red-200: #fbdad5;
+  --color-red-200-rgb: 251 218 213;
+  --color-red-300: #f9bdb3;
+  --color-red-300-rgb: 249 189 179;
+  --color-red-400: #f49182;
+  --color-red-400-rgb: 244 145 130;
+  --color-red-500: #ef5941;
+  --color-red-500-rgb: 239 89 65;
+  --color-red-600: #ce4d38;
+  --color-red-600-rgb: 206 77 56;
+  --color-red-700: #ac402f;
+  --color-red-700-rgb: 172 64 47;
+  --color-red-800: #883325;
+  --color-red-800-rgb: 136 51 37;
+  --color-red-900: #62241b;
+  --color-red-900-rgb: 98 36 27;
+  --color-red-950: #411812;
+  --color-red-950-rgb: 65 24 18;
+  --color-neutral-0: #ffffff;
+  --color-neutral-0-rgb: 255 255 255;
+  --color-neutral-50: #f7f9fb;
+  --color-neutral-50-rgb: 247 249 251;
+  --color-neutral-100: #eef3f7;
+  --color-neutral-100-rgb: 238 243 247;
+  --color-neutral-200: #dfe8ef;
+  --color-neutral-200-rgb: 223 232 239;
+  --color-neutral-300: #c2d1dd;
+  --color-neutral-300-rgb: 194 209 221;
+  --color-neutral-400: #8ea3b4;
+  --color-neutral-400-rgb: 142 163 180;
+  --color-neutral-500: #5f7485;
+  --color-neutral-500-rgb: 95 116 133;
+  --color-neutral-600: #4c6579;
+  --color-neutral-600-rgb: 76 101 121;
+  --color-neutral-700: #354e62;
+  --color-neutral-700-rgb: 53 78 98;
+  --color-neutral-800: #233b4e;
+  --color-neutral-800-rgb: 35 59 78;
+  --color-neutral-900: #142b3c;
+  --color-neutral-900-rgb: 20 43 60;
+  --color-neutral-950: #0c1c29;
+  --color-neutral-950-rgb: 12 28 41;
+  --color-success-50: #eef7f1;
+  --color-success-50-rgb: 238 247 241;
+  --color-success-100: #daeddf;
+  --color-success-100-rgb: 218 237 223;
+  --color-success-500: #278268;
+  --color-success-500-rgb: 39 130 104;
+  --color-success-700: #1b654e;
+  --color-success-700-rgb: 27 101 78;
+  --color-warning-50: #fff5e9;
+  --color-warning-50-rgb: 255 245 233;
+  --color-warning-500: #ad6d23;
+  --color-warning-500-rgb: 173 109 35;
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-40: 40px;
+  --space-48: 48px;
+  --space-64: 64px;
+  --radius-small: 12px;
+  --radius-medium: 18px;
+  --radius-large: 24px;
+  --radius-pill: 999px;
+}
+</style><style>@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&family=Manrope:wght@400;500;600;650;700;750;800&display=swap');
+:root{--blue:var(--color-blue-500);--blue-dark:var(--color-blue-600);--ink:var(--color-neutral-900);--muted:var(--color-neutral-500);--line:var(--color-neutral-200);--bg:var(--color-neutral-50);--lavender:var(--color-blue-50);--green:var(--color-success-500);--lime:var(--color-blue-100);--radius:var(--radius-large);--font:'DM Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--color-blue-100);color:var(--ink);font:16px/1.5 var(--font);-webkit-font-smoothing:antialiased}button,input,select,textarea{font:inherit}button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}button{cursor:pointer}button{color:inherit}button:disabled{cursor:default;opacity:.5}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--color-blue-400);outline-offset:4px}button{border:0;background:none}a{color:var(--blue)}h1,h2,h3,h4,p{margin:0}h1,h2,h3,.manrope{font-family:'Manrope',var(--font)}h1{font-size:34px;letter-spacing:-1.3px;font-weight:800;line-height:1.25}h2{font-size:21px;letter-spacing:-.65px;font-weight:800}h3{font-size:17px;letter-spacing:-.3px}small,.small{font-size:14px}.muted{color:var(--muted)}.eyebrow{font-size:12px;letter-spacing:1.6px;text-transform:uppercase;font-weight:700}.icon{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:middle}.app{container-type:inline-size;background:var(--bg);width:100%;height:100dvh;overflow:hidden}.workspace{height:100%;display:grid;grid-template-columns:248px minmax(0,1fr)}.sidebar{background:#fff;border-right:1px solid var(--line);display:flex;flex-direction:column;padding:34px 22px 20px;overflow:auto}.brand{display:flex;align-items:center;gap:11px;padding:0 14px 32px}.brand-symbol{width:39px;height:39px;position:relative;background:var(--blue);color:white;display:grid;place-items:center;border-radius:13px}.brand-symbol .icon{width:27px;height:27px;stroke-width:2.2}.brand-name{font:800 25px/1 'Manrope',var(--font);letter-spacing:-1px}.brand-sub{font-size:11px;letter-spacing:.25px;color:var(--muted);margin-top:7px}.nav-group{margin-bottom:20px}.nav-label{padding:0 15px 9px;font-size:11px;letter-spacing:1.5px;color:var(--color-neutral-400);text-transform:uppercase;font-weight:600}.nav-item{display:flex;align-items:center;gap:13px;border-radius:13px;padding:11px 14px;text-align:left;width:100%;font-size:14px;font-weight:550;color:var(--color-neutral-500);margin:2px 0;transition:background .18s,color .18s}.nav-item .icon{width:20px;height:20px}.nav-item.active{background:var(--lavender);color:var(--blue);font-weight:700}.nav-item:hover{background:var(--color-blue-50);color:var(--blue)}.nav-count{margin-left:auto;background:var(--blue);color:#fff;font-size:11px;border-radius:7px;padding:1px 6px}.sidebar-bottom{margin-top:auto;padding:16px 12px 0;border-top:1px solid var(--line)}.guardian{display:flex;align-items:center;gap:11px}.guardian strong{font-size:14px}.guardian small{display:block;color:var(--muted);font-size:12px}.avatar{display:grid;place-items:center;width:40px;height:40px;background:var(--color-blue-100);color:var(--color-blue-500);border-radius:50%;font-size:13px;font-weight:700;flex:none}.stage{display:flex;flex-direction:column;min-width:0;min-height:0}.demo-banner{background:var(--color-blue-100);border-bottom:1px solid var(--color-blue-100);min-height:31px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:11px;color:var(--color-blue-500);position:relative;letter-spacing:.1px}.live-dot{width:5px;height:5px;border-radius:50%;background:var(--color-blue-500)}.demo-banner button{position:absolute;right:18px;padding:2px 10px;display:flex;align-items:center;gap:5px;font-size:11px}.demo-banner .icon{width:15px;height:15px}.topbar{min-height:89px;padding:0 46px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:#fff;gap:15px}.breadcrumb{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--color-neutral-400)}.breadcrumb strong{font-weight:550;color:var(--color-neutral-700)}.top-actions{display:flex;align-items:center;gap:16px}.icon-button{width:42px;height:42px;display:grid;place-items:center;background:white;border:1px solid var(--line);border-radius:50%;position:relative;color:var(--color-neutral-600)}.icon-button:hover{background:var(--lavender);color:var(--blue)}.notification-dot{position:absolute;right:10px;top:9px;width:6px;height:6px;background:#fa8d6a;border:1px solid white;border-radius:50%}.student-switch{display:flex;align-items:center;gap:10px;text-align:left;border-left:1px solid var(--line);padding-left:20px}.student-avatar{background:var(--color-blue-100);color:var(--color-blue-600);font-weight:700}.student-info strong{font-size:13px;display:block}.student-info small{font-size:11px;display:block;color:var(--muted)}.student-switch>.icon{width:15px;height:15px;margin-left:10px}.mobile-menu{display:none}main{overflow-y:auto;overflow-x:hidden;flex:1;scroll-behavior:smooth;padding:35px 46px 44px;min-height:0;scrollbar-width:thin;scrollbar-color:var(--color-blue-200) transparent}.content{max-width:1170px;margin:auto;animation:enter .25s ease-out}.page-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:26px}.page-heading p{color:var(--muted);font-size:14px;margin-top:9px}.date-label{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:8px;padding-bottom:4px;white-space:nowrap}.date-label .icon{width:16px;height:16px}.home-layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(285px,1fr);gap:25px}.home-primary,.home-secondary{min-width:0}.hero{background:var(--blue);border-radius:var(--radius);padding:29px 30px;color:white;position:relative;overflow:hidden;min-height:222px;display:flex;align-items:center}.hero-copy{position:relative;z-index:1;max-width:64%}.hero .eyebrow{color:var(--color-blue-200);font-size:10px;letter-spacing:1.8px}.hero h2{font-size:31px;letter-spacing:-1.1px;line-height:1.2;margin:13px 0 10px;font-weight:750}.hero p{font-size:13px;color:var(--color-blue-200);max-width:255px}.hero .pill{display:inline-flex;gap:6px;background:rgb(var(--color-neutral-0-rgb) / 0.094);color:var(--color-blue-100);font-size:11px;padding:6px 11px;margin-top:18px;border:1px solid rgb(var(--color-neutral-0-rgb) / 0.149)}.hero-art{position:absolute;width:220px;height:220px;right:-7px;top:9px}.section-head{display:flex;align-items:center;justify-content:space-between;margin:26px 0 16px;gap:10px}.section-head h2{font-size:18px}.text-button{font-size:12px;font-weight:700;color:var(--blue);padding:5px 0}.quick-actions{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:25px 0 0}.quick-action{text-align:center;padding:0;display:flex;align-items:center;flex-direction:column;gap:10px;font-size:12px;font-weight:550;white-space:nowrap}.quick-icon{height:58px;width:58px;display:grid;place-items:center;background:var(--color-blue-100);border-radius:20px;color:var(--color-blue-700);transition:background .2s,transform .2s}.quick-action:hover .quick-icon{background:var(--color-blue-200);transform:translateY(-3px)}.quick-icon .icon{width:24px;height:24px}.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px}.card-flat{background:white;border-radius:var(--radius);padding:24px}.status-card{background:#f1f7ec;border:1px solid #e7eedf;border-radius:var(--radius);padding:22px;position:relative;overflow:hidden}.status-top{display:flex;align-items:center;gap:7px;color:#4a754b;font-size:11px;font-weight:600}.status-dot{width:6px;height:6px;border-radius:50%;background:#76a77b}.status-card h3{font-size:19px;margin:17px 0 6px;letter-spacing:-.6px}.status-card p{font-size:12px;color:var(--color-neutral-500);max-width:220px}.status-bottom{border-top:1px solid #dfe8d8;margin-top:20px;padding-top:13px;display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--color-neutral-500)}.status-bottom button{font-size:11px;font-weight:700;color:#547451}.status-card .large-check{position:absolute;right:22px;top:55px;width:35px;height:35px;color:#7e9a6c;opacity:.55}.mini-calendar{display:flex;justify-content:space-between;gap:6px;padding-bottom:20px;margin-bottom:5px;border-bottom:1px solid var(--line)}.day-button{display:flex;flex-direction:column;align-items:center;gap:9px;border-radius:16px;padding:9px 8px;font-size:12px;min-width:34px;color:var(--color-neutral-400)}.day-button strong{font-size:15px;color:var(--color-neutral-600)}.day-button.selected{background:var(--blue);color:var(--color-blue-200)}.day-button.selected strong{color:white}.agenda-item{display:flex;gap:14px;padding:15px 0;align-items:flex-start;text-align:left;width:100%}.agenda-item+.agenda-item{border-top:1px solid var(--line)}.time{font-size:11px;font-weight:600;color:var(--color-neutral-400);padding-top:3px;min-width:37px}.event-bar{width:3px;align-self:stretch;min-height:41px;background:var(--color-blue-400);border-radius:3px}.event-bar.green{background:#a9c89a}.event-bar.orange{background:#edb789}.event-content{flex:1}.event-content strong{font-size:13px;font-weight:650;display:block}.event-content p{font-size:11px;color:var(--muted);margin-top:4px}.event-content .pill{margin-top:8px}.pill{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:8px;font-size:11px;font-weight:550;white-space:nowrap;background:var(--color-blue-100);color:var(--color-neutral-500)}.pill.green{background:#edf6ed;color:#4f8259}.pill.blue{background:var(--color-blue-50);color:var(--blue)}.pill.orange{background:#fff1e8;color:#a8703c}.pill.purple{background:var(--color-blue-100);color:var(--color-blue-500)}.pill .icon{width:13px;height:13px}.news-card{display:grid;grid-template-columns:140px minmax(0,1fr);gap:22px;align-items:center;text-align:left;width:100%;background:white;border:1px solid var(--line);border-radius:21px;padding:14px}.news-cover{height:120px;border-radius:13px;background:var(--color-blue-100);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}.news-cover .icon{width:65px;height:65px;stroke-width:1.1;color:var(--color-blue-500);transform:rotate(-9deg);z-index:1}.news-cover:before,.news-cover:after{content:'';position:absolute;width:90px;height:90px;border:1px solid var(--color-blue-300);border-radius:50%;right:-24px;top:-20px}.news-cover:after{width:130px;height:130px;right:auto;top:auto;bottom:-85px;left:-30px}.news-cover.mint{background:#e8efe6}.news-cover.mint .icon{color:var(--color-neutral-500)}.news-cover.peach{background:#fbebe1}.news-cover.peach .icon{color:#c99273}.news-copy .eyebrow{font-size:9px;color:var(--color-blue-400);letter-spacing:1.1px}.news-copy h3{font-size:15px;margin:8px 0;line-height:1.5}.news-copy p{font-size:11px;color:var(--muted)}.news-card:hover{border-color:var(--color-blue-200)}.performance{display:flex;align-items:center;gap:20px}.ring{width:80px;height:80px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--blue) 0 87%,var(--color-blue-100) 87% 100%);position:relative;flex:none}.ring:before{content:'';position:absolute;inset:6px;background:white;border-radius:50%}.ring strong{font:750 23px 'Manrope',var(--font);position:relative;letter-spacing:-1px}.performance strong{font-size:14px}.performance p{font-size:12px;color:var(--muted);margin-top:5px}.card-link{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:16px;margin-top:20px;width:100%;font-size:12px;font-weight:600;color:var(--blue)}.card-link .icon{width:16px;height:16px}.home-note{display:flex;align-items:center;justify-content:center;gap:7px;font-size:11px;color:var(--color-neutral-400);margin-top:32px}.home-note .icon{width:14px;height:14px}.bottom-nav{display:none}.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:var(--blue);color:#fff;border-radius:13px;padding:12px 19px;font-size:14px;font-weight:600;min-height:46px}.btn:hover{background:var(--blue-dark)}.btn.secondary{background:var(--lavender);color:var(--blue)}.btn.outline{background:white;color:var(--color-neutral-600);border:1px solid var(--line)}.btn.full{width:100%}.btn .icon{width:18px;height:18px}.toolbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:24px}.search-field{display:flex;align-items:center;gap:10px;background:white;border:1px solid var(--line);border-radius:13px;padding:0 14px;min-height:47px;flex:1;min-width:150px}.search-field .icon{width:18px;height:18px;color:var(--color-neutral-400)}.search-field input{border:0;outline:0;background:none;width:100%;font-size:14px;color:var(--ink)}input[type=date],select,.field{padding:12px 13px;border:1px solid var(--color-blue-200);background:#fff;border-radius:12px;min-height:46px;max-width:100%;color:var(--color-neutral-600);font-size:14px}select{appearance:none;padding-right:36px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%23737b8c'%3E%3Cpath d='m5 7 4 4 4-4'/%3E%3C/svg%3E");background-position:right 11px center;background-repeat:no-repeat}.tabs{display:flex;gap:5px;background:var(--color-blue-100);padding:5px;border-radius:14px;width:fit-content;margin-bottom:24px}.tab{padding:9px 21px;border-radius:10px;font-size:13px;color:var(--color-neutral-500);font-weight:600}.tab.active{background:white;color:var(--blue);box-shadow:0 2px 6px rgb(var(--color-blue-800-rgb) / 0.027)}.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:20px}.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.stack{display:flex;flex-direction:column;gap:16px}.list-row{display:flex;align-items:center;gap:16px;text-align:left;width:100%;padding:20px 0}.list-row+.list-row{border-top:1px solid var(--line)}.list-row .row-copy{flex:1;min-width:0}.list-row strong{display:block;font-size:15px;font-weight:600}.list-row p{font-size:13px;color:var(--muted);margin-top:4px}.list-row>.icon{width:17px;height:17px;color:var(--color-neutral-400)}.file-icon{display:grid;place-items:center;background:var(--lavender);color:var(--blue);border-radius:15px;width:48px;height:52px;flex:none}.file-icon.orange{background:#fff1e7;color:#b78357}.file-icon.green{background:#edf5e9;color:#6d935b}.calendar-layout{display:grid;grid-template-columns:1.1fr 1fr;gap:24px}.month-title{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:24px}.month-title strong{text-transform:capitalize;font-size:18px}.calendar-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}.weekday{text-align:center;color:var(--color-neutral-400);font-size:11px;padding-bottom:10px}.calendar-day{position:relative;aspect-ratio:1;border-radius:14px;display:grid;place-items:center;font-size:14px}.calendar-day:hover{background:var(--color-blue-100)}.calendar-day.other{color:var(--color-blue-300)}.calendar-day.today{color:var(--blue);font-weight:700}.calendar-day.selected{background:var(--blue);color:white}.calendar-day.has-event:after{content:'';position:absolute;width:4px;height:4px;border-radius:50%;background:var(--color-blue-300);bottom:8px}.calendar-day.selected:after{background:#dfe6a2}.day-heading{font-size:13px;color:var(--muted);margin-bottom:14px}.day-heading strong{font-size:23px;color:var(--ink);display:block;margin-top:5px}.back-button{display:flex;gap:6px;align-items:center;padding:0;color:var(--color-neutral-500);font-size:13px;margin-bottom:18px}.back-button .icon{width:16px;height:16px}.empty{padding:45px 20px;text-align:center;color:var(--muted)}.empty .icon{width:35px;height:35px;color:var(--color-blue-300);margin-bottom:15px}.empty h3{color:var(--color-blue-700);margin-bottom:8px}.empty p{font-size:14px;max-width:320px;margin:auto}.grade-top{display:flex;justify-content:space-between;align-items:center;gap:14px}.grade-number{font:800 36px 'Manrope',var(--font);letter-spacing:-1px;margin:18px 0}.grade-number small{font:400 14px var(--font);color:var(--muted);letter-spacing:0}.grade-meta{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted);padding-bottom:15px}.progress{height:5px;background:var(--color-blue-100);border-radius:5px;overflow:hidden;margin:0 0 20px}.progress span{display:block;height:100%;background:var(--color-blue-400);border-radius:5px}details{border-top:1px solid var(--line);padding:12px 0 0;margin-top:10px}summary{font-size:13px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;list-style:none;gap:12px}summary::-webkit-details-marker{display:none}summary .icon{width:16px;height:16px;margin-left:auto}details[open] summary .icon{transform:rotate(180deg)}.detail-rows{font-size:12px;color:var(--muted);padding-top:12px}.detail-rows p{display:flex;justify-content:space-between;margin:8px 0}.summary-banner{background:var(--lavender);border-radius:var(--radius);padding:22px 26px;display:flex;align-items:center;gap:17px;margin-bottom:24px;color:var(--blue)}.summary-banner h3{font-size:16px}.summary-banner p{font-size:13px;color:var(--color-blue-400);margin-top:3px}.summary-banner>.icon{width:30px;height:30px}.summary-banner .pill{margin-left:auto;background:white}.access-group h3{font-size:14px;margin:5px 0 18px;color:var(--color-neutral-500)}.access-group+.access-group{margin-top:26px}.access-row{display:flex;align-items:center;gap:16px;padding:18px 0}.access-row+.access-row{border-top:1px solid var(--line)}.access-row .file-icon{border-radius:50%;height:43px;width:43px}.access-row strong{font-size:14px}.access-row p{font-size:12px;color:var(--muted);margin-top:3px}.access-row time{margin-left:auto;font-size:18px;font-weight:600;letter-spacing:-.5px}.article{max-width:760px;margin:auto}.article-cover{height:220px;border-radius:24px;display:grid;place-items:center;position:relative;overflow:hidden;background:var(--color-blue-100);margin-bottom:25px}.article-cover .icon{width:100px;height:100px;stroke-width:1;color:var(--color-blue-400);transform:rotate(-12deg)}.article-cover:after{content:'';position:absolute;inset:-90px;border:1px solid var(--color-blue-200);border-radius:50%;transform:translateX(220px)}.article h1{margin:15px 0;font-size:30px}.article-text{font-size:16px;line-height:1.85;color:var(--color-neutral-500)}.article-text p{margin:17px 0}.article-meta{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--muted);margin-bottom:24px}.article-meta button{margin-left:auto}.finance-balance{background:var(--color-blue-950);color:#fff;border:0;position:relative;overflow:hidden}.finance-balance .eyebrow{color:var(--color-blue-300)}.finance-balance .balance{font:700 39px 'Manrope',var(--font);letter-spacing:-1.6px;margin:14px 0 7px}.finance-balance p{font-size:13px;color:var(--color-blue-300)}.finance-balance .btn{background:var(--lime);color:#344730;margin-top:24px}.installment{display:flex;align-items:center;gap:18px;padding:19px 0}.installment+.installment{border-top:1px solid var(--line)}.month-block{background:var(--color-blue-100);min-width:50px;height:53px;border-radius:12px;display:grid;place-content:center;text-align:center;font-size:10px;color:var(--color-neutral-400)}.month-block strong{font-size:17px;color:var(--color-blue-600)}.installment-copy{flex:1}.installment-copy h3{font-size:14px}.installment-copy p{font-size:12px;color:var(--muted);margin-top:4px}.installment-price{text-align:right;font-size:14px;font-weight:600}.installment-price .pill{margin-top:5px}.student-card{max-width:420px;margin:20px auto 25px;aspect-ratio:1.6;background:var(--blue);color:white;border-radius:25px;padding:27px;position:relative;overflow:hidden;box-shadow:0 22px 45px rgb(var(--color-blue-500-rgb) / 0.141);text-align:left;display:flex;flex-direction:column;justify-content:space-between;width:100%}.student-card:after{content:'';width:300px;height:300px;border:1px solid rgb(var(--color-neutral-0-rgb) / 0.145);border-radius:50%;position:absolute;right:-130px;top:-60px;pointer-events:none}.student-card strong{font-size:22px;font-family:'Manrope',var(--font);letter-spacing:-.7px}.student-card small{display:block;color:var(--color-blue-300);font-size:11px}.student-card .avatar{background:rgb(var(--color-neutral-0-rgb) / 0.125);color:#fff;width:50px;height:50px;margin-right:15px;font-size:16px}.student-card-bottom{display:flex;align-items:center}.student-card .eyebrow{font-size:9px;color:var(--color-blue-200)}.barcode{height:52px;width:160px;background:repeating-linear-gradient(90deg,white 0 2px,transparent 2px 5px,white 5px 6px,transparent 6px 9px);opacity:.75;margin:14px 0}.modal-overlay{position:fixed;inset:0;background:rgb(var(--color-blue-950-rgb) / 0.361);backdrop-filter:blur(5px);z-index:20;display:flex;align-items:center;justify-content:center;padding:24px;animation:fade .2s}.modal{background:#fff;width:100%;max-width:490px;border-radius:28px;padding:29px;max-height:90dvh;overflow:auto;box-shadow:0 30px 100px rgb(var(--color-blue-950-rgb) / 0.188);animation:enter .2s}.modal.wide{max-width:680px}.modal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:22px}.modal-head h2{font-size:22px}.modal-close{background:var(--color-blue-100);border-radius:50%;height:34px;width:34px;display:grid;place-items:center}.modal-close .icon{width:17px;height:17px}.modal p{font-size:14px;color:var(--muted)}.modal label{font-size:13px;font-weight:550;display:block;margin:18px 0 7px}.modal input,.modal select,.modal textarea{width:100%}.modal-actions{display:flex;gap:10px;margin-top:24px}.modal-actions>*{flex:1}.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.modal .list-row{padding:15px 0}.badge-unread{width:7px;height:7px;background:var(--color-blue-400);border-radius:50%;flex:none}.conversation{height:470px;display:flex;flex-direction:column}.chat-messages{flex:1;overflow:auto;display:flex;flex-direction:column;gap:13px;padding:15px 3px 25px}.bubble{padding:13px 17px;border-radius:17px 17px 17px 4px;background:var(--color-blue-100);font-size:14px;max-width:85%;align-self:flex-start;color:var(--color-neutral-600)}.bubble.mine{background:var(--blue);color:white;border-radius:17px 17px 4px 17px;align-self:flex-end}.bubble small{display:block;font-size:10px;opacity:.6;margin-top:5px}.chat-input{display:flex;gap:10px;padding-top:16px;border-top:1px solid var(--line)}.chat-input input{flex:1;min-width:0}.chat-input button{min-width:48px;padding:10px}.app-tile{text-align:left;padding:25px;min-height:175px;display:flex;flex-direction:column;align-items:flex-start;gap:15px}.app-tile>.icon{width:32px;height:32px;color:var(--blue)}.app-tile p{font-size:12px;color:var(--muted)}.app-tile:hover{border-color:var(--color-blue-300)}.notification-item{cursor:pointer}.notification-item.unread{background:var(--color-blue-50);margin:5px -10px;padding-left:10px;padding-right:10px;border-radius:15px}.menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.menu-tile{border:1px solid var(--line);border-radius:17px;padding:17px;display:flex;align-items:center;gap:11px;text-align:left;font-size:13px}.menu-tile .icon{color:var(--blue);width:21px}.menu-tile:hover{background:var(--lavender)}.login{min-height:100%;display:grid;place-items:center;padding:35px;background:var(--color-blue-100)}.login-card{max-width:430px;padding:45px 36px;background:white;border-radius:30px;text-align:center}.login-card .brand-symbol{margin:0 auto 25px;width:55px;height:55px;border-radius:18px}.login-card h1{font-size:35px}.login-card p{color:var(--muted);margin:18px 0 30px;font-size:15px}.login-card small{display:block;color:var(--color-neutral-400);font-size:12px;margin-top:20px}#toast{position:fixed;bottom:30px;left:50%;transform:translate(-50%,20px);opacity:0;background:var(--color-blue-950);color:#fff;padding:13px 22px;border-radius:14px;font-size:13px;z-index:40;pointer-events:none;max-width:calc(100vw - 30px);transition:.2s;box-shadow:0 8px 30px rgb(var(--color-blue-950-rgb) / 0.094)}#toast.show{opacity:1;transform:translate(-50%,0)}body.compact{display:grid;place-items:center;min-height:100dvh;background:radial-gradient(ellipse at 20% 20%,var(--color-blue-200),transparent 55%),var(--color-blue-100)}body.compact .app{width:430px;max-width:100vw;height:min(920px,96dvh);border-radius:32px;box-shadow:0 35px 100px rgb(var(--color-blue-800-rgb) / 0.149);border:7px solid #fff}body.compact #toast{bottom:40px}body.modal-open{overflow:hidden}@keyframes enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}@keyframes fade{from{opacity:0}to{opacity:1}}
+@container (max-width:1100px) and (min-width:701px){.workspace{grid-template-columns:210px minmax(0,1fr)}.sidebar{padding:28px 14px}.topbar{padding:0 28px}main{padding:30px 28px}.home-layout{grid-template-columns:minmax(0,1fr)}.home-secondary{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}.home-secondary>.section-head{display:none}.home-secondary>.card:last-child{align-self:stretch}.home-secondary>.card:nth-child(3){grid-row:1 / 3;grid-column:2}.hero-copy{max-width:70%}.grid-3{grid-template-columns:1fr 1fr}.calendar-layout{grid-template-columns:1fr}.date-label{display:none}.nav-item{font-size:13px}}
+@container (max-width:700px){.workspace{display:block}.sidebar{display:none}.stage{height:100%}.demo-banner{font-size:9px;min-height:27px;gap:4px;justify-content:flex-start;padding-left:20px}.demo-caption{font-size:9px}.demo-banner button{right:8px;padding:2px;font-size:0}.demo-banner button .icon{width:14px;height:14px}.topbar{min-height:78px;padding:0 23px;background:var(--bg);border:0}.breadcrumb{display:none}.mobile-menu{display:flex}.mobile-brand{font:800 24px 'Manrope',var(--font);letter-spacing:-1px}.top-actions{gap:9px}.top-actions>.icon-button.search-top{display:none}.student-switch{border:0;padding-left:0}.student-info{display:none}.student-switch>.icon{width:12px;height:12px;margin-left:0}.student-switch .avatar{width:35px;height:35px;font-size:11px}.icon-button{width:36px;height:36px;background:transparent}.icon-button .icon{width:19px;height:19px}main{padding:12px 23px 30px}.content{max-width:100%}.page-heading{margin-bottom:23px;align-items:flex-start}.page-heading h1{font-size:29px;letter-spacing:-1.2px}.page-heading p{font-size:12px;margin-top:7px}.page-heading>.btn{font-size:0;padding:12px;min-width:43px}.page-heading>.btn .icon{width:19px;height:19px}.date-label{display:none}.home-layout{display:flex;flex-direction:column;gap:25px}.hero{padding:24px;min-height:202px;border-radius:23px}.hero h2{font-size:27px;line-height:1.22}.hero-copy{max-width:69%}.hero p{font-size:11px;max-width:200px}.hero .eyebrow{font-size:8px;letter-spacing:1.3px}.hero .pill{font-size:10px;margin-top:15px;padding:5px 9px}.hero-art{width:173px;height:173px;right:-19px;top:20px}.quick-actions{gap:5px;margin-top:24px}.quick-icon{width:52px;height:52px;border-radius:18px}.quick-action{font-size:10px;gap:9px}.quick-icon .icon{width:22px;height:22px}.section-head{margin:27px 0 15px}.section-head h2{font-size:17px}.text-button{font-size:11px}.news-card{grid-template-columns:94px minmax(0,1fr);gap:16px;padding:12px;border-radius:20px}.news-cover{height:103px}.news-cover .icon{width:48px;height:48px}.news-copy h3{font-size:13px;margin:6px 0;line-height:1.5}.news-copy .eyebrow{font-size:8px}.news-copy p{font-size:10px}.home-secondary{display:grid;gap:0}.home-secondary>.status-card{grid-row:1}.home-secondary>.section-head{margin-top:26px}.card{padding:20px;border-radius:21px}.status-card{padding:22px}.status-card p{max-width:240px}.status-card .large-check{right:23px}.home-note{font-size:10px}.bottom-nav{display:flex;justify-content:space-around;flex-shrink:0;border-top:1px solid var(--line);background:rgb(var(--color-neutral-0-rgb) / 0.929);backdrop-filter:blur(18px);padding:12px 9px max(13px,env(safe-area-inset-bottom));min-height:74px;z-index:4}.bottom-item{display:flex;flex-direction:column;align-items:center;gap:5px;color:var(--color-neutral-400);font-size:9px;min-width:55px;padding:0 5px}.bottom-item .icon{width:21px;height:21px;stroke-width:1.7}.bottom-item.active{color:var(--blue);font-weight:700}.bottom-item.active .icon{stroke-width:2.1}.grid-2,.grid-3,.calendar-layout{grid-template-columns:1fr;gap:17px}.toolbar{gap:8px;margin-bottom:20px}.toolbar input[type=date]{font-size:11px;padding:9px;min-width:0;flex:1;min-height:42px}.toolbar select{max-width:100%;font-size:12px;min-height:43px}.toolbar>.btn{padding:10px;font-size:12px;min-height:42px}.toolbar .search-field{flex-basis:100%}.tabs{width:100%;margin-bottom:20px}.tab{flex:1;padding:9px 12px;font-size:12px}.summary-banner{padding:18px;gap:12px;margin-bottom:20px}.summary-banner .pill{font-size:10px}.summary-banner h3{font-size:14px}.summary-banner p{font-size:11px}.summary-banner>.icon{width:25px;height:25px}.calendar-grid{gap:4px}.calendar-day{font-size:13px;border-radius:12px}.month-title strong{font-size:16px}.calendar-day.has-event:after{bottom:4px}.weekday{font-size:10px}.list-row{gap:12px;padding:17px 0}.list-row strong{font-size:13px}.list-row p{font-size:11px}.file-icon{width:40px;height:43px;border-radius:12px}.file-icon .icon{width:21px;height:21px}.grade-number{font-size:34px}.article-cover{height:170px}.article h1{font-size:25px}.article-text{font-size:14px}.article-meta{font-size:11px;gap:7px}.article-meta .avatar{width:32px;height:32px;font-size:10px}.finance-balance .balance{font-size:35px}.student-card{padding:24px;border-radius:22px}.student-card strong{font-size:19px}.app-tile{min-height:150px}.app-tile p{font-size:12px}.home-primary>.news-card{margin-bottom:0}.performance .ring{width:70px;height:70px}.conversation{height:440px}.bubble{font-size:13px}.chat-input input{font-size:13px}.access-row time{font-size:16px}.status-card h3{font-size:19px}}
+@media(max-width:600px){.modal-overlay{padding:0;align-items:flex-end}.modal{max-width:100%;max-height:92dvh;border-radius:27px 27px 0 0;padding:26px 24px max(30px,env(safe-area-inset-bottom))}.modal-head h2{font-size:21px}.modal-head{margin-bottom:20px}#toast{bottom:90px;width:max-content;text-align:center}.modal .list-row strong{font-size:14px}.modal .list-row p{font-size:12px}body.compact .app{height:100dvh;border:0;border-radius:0}body.compact{display:block}.demo-banner .demo-caption{font-size:8px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* Refinamentos de leitura e prioridade na experiência móvel. */
+main:focus{outline:none}.quick-action{font-size:14px}.event-content strong{font-size:15px}.event-content p{font-size:13px}.time{font-size:12px}.news-copy h3{font-size:17px}.news-copy p{font-size:12px}.text-button{font-size:14px}.status-top{font-size:12px}.status-card p{font-size:14px}.status-bottom,.status-bottom button{font-size:12px}.performance p{font-size:14px}.performance strong{font-size:16px}.card-link{font-size:14px}.pill{font-size:12px}.student-info strong{font-size:14px}.student-info small{font-size:12px}.nav-item{min-height:44px}.sidebar{scrollbar-width:none}.sidebar::-webkit-scrollbar{display:none}.article-meta{font-size:13px}.grade-meta,.detail-rows{font-size:14px}summary{font-size:14px}.day-heading{font-size:14px}.app-tile p{font-size:14px}.chat-input input{font-size:16px}.hero p{font-size:14px}.hero .eyebrow{font-size:11px}.hero .pill{font-size:12px}
+@container(max-width:700px){.home-primary,.home-secondary{display:contents}.home-layout{gap:0}.home-primary>.hero{order:1}.home-primary>.quick-actions{order:2}.home-secondary>.status-card{order:3;margin-top:28px}.home-secondary>.section-head{order:4}.home-secondary>.card{order:5}.home-primary>.section-head:nth-of-type(3){order:6}.home-primary>.news-card{order:7}.home-primary>.section-head:nth-of-type(4){order:8}.home-primary>.card{order:9}.quick-action{font-size:11px;white-space:normal}.quick-icon{height:54px;width:54px}.page-heading p{font-size:14px}.hero p{font-size:13px}.hero .eyebrow{font-size:9px}.hero .pill{font-size:11px}.hero h2{font-size:27px}.status-top{font-size:11px}.status-card p{font-size:14px}.status-bottom,.status-bottom button{font-size:12px}.event-content strong{font-size:14px}.event-content p{font-size:12px}.text-button{font-size:13px}.news-copy h3{font-size:15px}.news-copy p{font-size:12px}.news-copy .eyebrow{font-size:10px}.section-head h2{font-size:18px}.bottom-item{font-size:11px;min-height:44px}.list-row strong{font-size:15px}.list-row p{font-size:13px}.summary-banner p{font-size:13px}.summary-banner h3{font-size:15px}.performance p{font-size:13px}.performance strong{font-size:14px}.performance .ring{width:68px;height:68px}.pill{font-size:12px}.calendar-day{font-size:14px}.weekday{font-size:12px}.tab{font-size:14px}.toolbar select{font-size:14px}.toolbar input[type=date]{font-size:13px}.installment-copy h3{font-size:15px}.installment-copy p{font-size:13px}.app-tile p{font-size:14px}.article-text{font-size:16px}.article-meta{font-size:12px}.bubble{font-size:15px}.home-note{font-size:12px}.student-card small{font-size:12px}}
+@container(max-width:380px){main{padding-left:18px;padding-right:18px}.hero{padding:22px}.hero-copy{max-width:73%}.hero-art{opacity:.5;right:-38px}.hero h2{font-size:26px}.hero .eyebrow{font-size:8px}.quick-icon{width:47px;height:47px}.quick-action{font-size:10px}.demo-caption{display:none}}
+
+body.logged-out .workspace{grid-template-columns:1fr}body.logged-out main{padding:0}body.logged-out .content{height:100%}
+/* Navegação móvel flutuante, com material de vidro e lente ativa. */
+@container (max-width:700px){
+  .stage{position:relative}
+  main{padding-bottom:124px;scroll-padding-bottom:124px}
+  .bottom-nav{
+    position:absolute;left:14px;right:14px;
+    bottom:max(15px,env(safe-area-inset-bottom));
+    --nav-inset:8px;
+    display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
+    min-height:76px;padding:var(--nav-inset);gap:0;
+    border:1px solid rgba(255,255,255,.8);border-radius:40px;
+    background:linear-gradient(145deg,rgba(255,255,255,.78),rgb(var(--color-blue-50-rgb) / .52));
+    -webkit-backdrop-filter:blur(26px) saturate(185%);
+    backdrop-filter:blur(26px) saturate(185%);
+    box-shadow:0 12px 34px rgb(var(--color-blue-950-rgb) / .14),0 2px 6px rgb(var(--color-blue-950-rgb) / .05),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.5);
+    isolation:isolate;z-index:8;
+  }
+  .bottom-nav::before{
+    content:'';position:absolute;z-index:-1;pointer-events:none;
+    box-sizing:border-box;
+    top:var(--nav-inset);bottom:var(--nav-inset);left:var(--nav-inset);
+    width:calc((100% - 2 * var(--nav-inset)) / 5);
+    border-radius:31px;background:linear-gradient(145deg,rgba(255,255,255,.9),rgb(var(--color-blue-200-rgb) / .64));
+    border:1px solid rgba(255,255,255,.9);
+    box-shadow:0 2px 7px rgb(var(--color-blue-900-rgb) / .09),inset 0 1px 2px #fff;
+    transform:translateX(calc(var(--nav-index,0) * 100%));
+    transition:transform .42s cubic-bezier(.22,.8,.22,1);
+  }
+  .bottom-nav::after{
+    content:'';position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+    background:linear-gradient(110deg,rgba(255,255,255,.34),transparent 28%,transparent 70%,rgba(255,255,255,.22));
+  }
+  .bottom-item{
+    flex:1;min-width:0;min-height:58px;justify-content:center;
+    gap:4px;padding:5px 1px;border-radius:30px;
+    color:var(--color-neutral-500);font-size:10px;font-weight:550;
+    transition:color .2s,transform .2s;
+  }
+  .bottom-item.active{color:var(--blue);font-weight:700}
+  .bottom-item .icon{width:22px;height:22px}
+  .bottom-item:active{transform:scale(.91)}
+  .bottom-item:focus-visible{outline-offset:-3px}
+  body.logged-out main{padding-bottom:0}
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  @container (max-width:700px){.bottom-nav{background:rgb(var(--color-blue-50-rgb) / .96)}}
+}
+@media(max-width:600px){#toast{bottom:112px}}
+/* Modais pertencem à superfície do aplicativo, inclusive na prévia de telefone. */
+.app{position:relative}
+@supports(overflow:clip){.app{overflow:clip}}
+#modal-root{position:absolute;inset:0;z-index:20;pointer-events:none}
+.modal-overlay{position:absolute;pointer-events:auto;background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;animation:none;isolation:isolate}
+.modal-overlay::before{content:'';position:absolute;inset:0;z-index:-1;background:rgb(var(--color-blue-950-rgb) / .3);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);animation:scrim-in .48s ease-in-out both}
+@keyframes scrim-in{from{opacity:0}to{opacity:1}}
+.modal-body{min-width:0}
+@container (max-width:700px){
+  .modal-overlay{padding:0;align-items:flex-end}
+  .modal{max-width:100%;max-height:92%;border-radius:28px 28px 0 0;padding:26px 24px max(28px,env(safe-area-inset-bottom));animation:sheet-rise .68s cubic-bezier(.4,0,.2,1) both;will-change:transform}
+  .modal-head h2{font-size:23px;line-height:1.35;letter-spacing:-.8px}
+  .modal-head{margin-bottom:22px}
+  .modal-close{width:42px;height:42px;flex:none}
+  .modal.menu-sheet{
+    height:calc(100% - max(44px,env(safe-area-inset-top) + 12px));max-height:calc(100% - max(44px,env(safe-area-inset-top) + 12px));border-radius:30px 30px 0 0;
+    animation:sheet-rise .68s cubic-bezier(.4,0,.2,1) both;
+    display:flex;flex-direction:column;overflow:hidden;
+    padding:13px 22px max(24px,env(safe-area-inset-bottom));
+    background:var(--color-neutral-50);
+  }
+  .menu-sheet::before{content:'';width:36px;height:5px;background:var(--color-blue-200);border-radius:4px;flex:none;align-self:center;margin-bottom:25px}
+  .menu-sheet .modal-head{flex:none;align-items:flex-start;padding:0 2px 20px;margin-bottom:0;border-bottom:1px solid var(--line)}
+  .menu-sheet .modal-head h2{max-width:235px;font-size:28px;line-height:1.25}
+  .menu-sheet .modal-body{overflow-y:auto;overscroll-behavior:contain;flex:1;min-height:0;padding:22px 2px 5px;scrollbar-width:thin}
+  .menu-sheet .menu-grid{gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .menu-sheet .menu-tile{min-width:0}
+  .menu-sheet .menu-tile span{min-width:0;overflow-wrap:anywhere;hyphens:auto}
+  .menu-sheet .menu-tile{background:#fff;min-height:83px;padding:16px 14px;gap:12px;border-radius:18px;font-size:13px;line-height:1.4}
+  .menu-sheet .menu-tile .icon{width:22px;height:22px;flex:none}
+  .menu-sheet .menu-tile:active{background:var(--lavender)}
+  .modal-actions{flex-wrap:wrap}
+}
+@keyframes sheet-rise{from{transform:translate3d(0,100%,0)}to{transform:translate3d(0,0,0)}}
+/* Destaques: rolagem nativa por toque, arraste com mouse e controles de teclado. */
+.hero-carousel{min-width:0;max-width:100%}
+.hero-track{display:flex;gap:14px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;position:relative;cursor:grab;border-radius:var(--radius);touch-action:pan-x pan-y}
+.hero-track::-webkit-scrollbar{display:none}
+.hero-track.dragging{scroll-snap-type:none;cursor:grabbing;user-select:none}
+.hero-track .hero{flex:0 0 calc(100% - 24px);min-width:0;min-height:256px;scroll-snap-align:start;scroll-snap-stop:always;user-select:none}
+.hero-track .hero:last-child{margin-right:24px}
+.hero-track .hero-copy{max-width:72%}
+.hero-track h2{font-size:29px;line-height:1.22}
+.hero-track .hero-art{right:-24px;opacity:.8}
+.hero-track .hero-cta{font-size:12px;min-height:35px;transition:background .2s;max-width:100%;text-align:left;white-space:normal}
+.hero-track .hero-cta:hover{background:rgb(var(--color-neutral-0-rgb) / 0.188)}
+.hero-plum{background:var(--color-red-700)}
+.hero-plum .eyebrow,.hero-plum p{color:var(--color-red-100)}
+.hero-plum .pill{color:var(--color-red-50)}
+.hero-forest{background:var(--color-blue-800)}
+.hero-forest .eyebrow,.hero-forest p{color:var(--color-blue-100)}
+.hero-forest .pill{color:var(--color-blue-50)}
+.highlight-art{position:absolute;right:-22px;top:35px;width:190px;height:190px;pointer-events:none}
+.highlight-orbit{position:absolute;inset:4px;border-radius:50%;border:1px solid rgb(var(--color-neutral-0-rgb) / 0.157)}
+.highlight-orbit:after{content:'';position:absolute;inset:25px;border-radius:50%;border:1px solid rgb(var(--color-neutral-0-rgb) / 0.157)}
+.highlight-tile{position:absolute;right:34px;top:46px;display:grid;place-items:center;width:94px;height:105px;transform:rotate(15deg);border-radius:25px;background:var(--color-red-200);color:var(--color-red-700);box-shadow:12px 14px 0 rgb(var(--color-neutral-0-rgb) / 0.075)}
+.highlight-tile .icon{width:48px;height:48px;stroke-width:1.25}
+.highlight-forest .highlight-tile{background:var(--color-blue-100);color:var(--color-blue-700);transform:rotate(-14deg)}
+.highlight-spark{position:absolute;right:25px;top:9px;color:var(--color-red-200);transform:rotate(12deg)}
+.highlight-spark .icon{width:28px;height:28px}
+.carousel-footer{display:flex;align-items:center;justify-content:space-between;padding:12px 7px 0;min-height:36px}
+.carousel-dots{display:flex;gap:2px;align-items:center}
+.carousel-dot{width:24px;height:24px;padding:0;display:grid;place-items:center;border-radius:50%}
+.carousel-dot:before{content:'';display:block;width:6px;height:6px;border-radius:6px;background:var(--color-blue-200);transition:width .2s,background .2s}
+.carousel-dot.selected:before{width:19px;background:var(--blue)}
+.carousel-count{font-size:11px;color:var(--color-neutral-400);letter-spacing:.3px}
+@container(max-width:700px){
+  .home-primary>.hero-carousel{order:1}
+  .hero-track{gap:12px;border-radius:23px}
+  .hero-track .hero{flex-basis:calc(100% - 18px);min-height:260px;padding:24px 22px}
+  .hero-track .hero:last-child{margin-right:18px}
+  .hero-track .hero-copy{max-width:83%}
+  .hero-track h2{font-size:26px;letter-spacing:-1px}
+  .hero-track p{font-size:13px;max-width:218px;line-height:1.6}
+  .hero-track .eyebrow{font-size:9px;letter-spacing:1.1px;max-width:215px}
+  .hero-track .hero-art{width:145px;height:145px;right:-33px;top:65px;opacity:.48}
+  .hero-track .hero-cta{font-size:11px;margin-top:18px;min-height:36px}
+  .highlight-art{width:137px;height:137px;right:-34px;top:70px;opacity:.5}
+  .highlight-tile{width:70px;height:79px;right:25px;top:36px;border-radius:19px}
+  .highlight-tile .icon{width:36px;height:36px}
+  .highlight-spark{right:20px;top:5px}
+  .highlight-spark .icon{width:22px;height:22px}
+  .carousel-footer{padding-top:8px}
+  .quick-actions{margin-top:14px}
+}
+@container(max-width:380px){
+  .hero-track .hero{padding:23px 20px;min-height:267px}
+  .hero-track h2{font-size:25px}
+  .hero-track .hero-copy{max-width:90%}
+  .hero-track .hero-art,.highlight-art{opacity:.25;right:-50px}
+}
+/* Marca institucional: mesmos espaços, SVG sem dependência de fonte externa. */
+.brand{height:71px;align-items:flex-start;padding-top:0;flex:none}
+.brand-logo{display:inline-flex;align-items:center;flex:none;line-height:0;width:112px;height:28px}
+.brand-logo svg{display:block;width:100%;height:100%;overflow:hidden}
+.mobile-brand{padding:0;display:flex;align-items:center;justify-content:flex-start}
+.mobile-brand .brand-logo{width:64px;height:27px}
+.card-brand{display:inline-flex;align-items:center;justify-content:center;background:#fff;border-radius:10px;padding:7px 10px}
+.card-brand .brand-logo{width:79px;height:31px}
+.login-brand{width:210px;height:53px;margin:0 auto 28px;display:flex}
+.hero .eyebrow,.hero p{color:var(--color-blue-100)}
+.hero .pill{color:var(--color-neutral-0)}
+.hero-plum{background:var(--color-red-700)}
+.hero-plum .eyebrow,.hero-plum p{color:var(--color-red-100)}
+.hero-forest{background:var(--color-blue-800)}
+.hero-forest .eyebrow,.hero-forest p{color:var(--color-blue-100)}
+.highlight-plum .highlight-tile{background:var(--color-red-200);color:var(--color-red-800)}
+.highlight-forest .highlight-tile{background:var(--color-blue-200);color:var(--color-blue-800)}
+.finance-balance .btn{background:var(--color-blue-100);color:var(--color-blue-900)}
+.brand-symbol{background:var(--blue)}
+.notification-dot{background:var(--color-red-500)}
+@container(max-width:700px){.mobile-menu .mobile-brand{min-width:64px;height:32px}.mobile-brand .brand-logo{width:64px;height:27px}.topbar{min-height:78px}}
+/* Atualização do app instalado: indicador sobre o conteúdo, sem mover a navegação. */
+.stage{position:relative}
+main{overscroll-behavior-y:contain}
+.pull-refresh{position:absolute;left:50%;z-index:25;display:flex;align-items:center;gap:10px;max-width:calc(100% - 32px);padding:12px 17px;border:1px solid var(--color-blue-100);border-radius:999px;background:var(--color-neutral-0);color:var(--color-blue-700);box-shadow:0 6px 24px #00375320;font-size:12px;white-space:nowrap;pointer-events:none}
+.pull-refresh[hidden],.update-notice[hidden]{display:none}
+.refresh-spinner{width:18px;height:18px;flex:none;border:2px solid var(--color-blue-100);border-top-color:var(--blue);border-radius:50%}
+.pull-refresh.loading .refresh-spinner{animation:refresh-spin .75s linear infinite}
+@keyframes refresh-spin{to{transform:rotate(360deg)}}
+.refresh-menu{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:24px;padding:17px 0;border-top:1px solid var(--color-blue-100);color:var(--blue);font-size:14px;font-weight:700;text-align:left}
+.refresh-menu>span:last-child{font-size:25px;line-height:1}
+.user-logout{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:48px;border:1px solid var(--color-red-200);border-radius:13px;color:var(--color-red-700);font-size:14px;font-weight:600}
+.user-logout .icon{width:19px;height:19px}
+.user-logout:active{background:var(--color-red-50)}
+.update-notice{display:flex;gap:12px;align-items:center;justify-content:space-between;flex:none;padding:11px 20px;background:var(--color-blue-50);color:var(--color-blue-800);font-size:12px}
+.update-notice button{padding:8px 12px;border-radius:999px;background:var(--blue);color:white;font-weight:700}
+</style>
+  <meta name="csfx-build" content="f3d9d23a6e5f348cce4d">
+</head>
+<body class="compact">
+  <div class="app" id="app"><div class="workspace">
+    <aside class="sidebar" id="sidebar" aria-label="Menu principal"></aside>
+    <div class="stage">
+      <div class="demo-banner"><span class="live-dot"></span> Uma nova experiência CSFX <span class="demo-caption">· Protótipo com dados fictícios</span><button data-action="viewport" id="viewport-toggle" aria-label="Alternar visualização de celular"></button></div>
+      <header class="topbar" id="topbar"></header>
+      <div class="update-notice" id="update-notice" role="status" hidden><span>Uma nova versão está pronta.</span><button data-action="refresh-app">Atualizar</button></div>
+      <div class="pull-refresh" id="pull-refresh" role="status" aria-live="polite" hidden><span class="refresh-spinner" aria-hidden="true"></span><span id="refresh-label">Puxe para atualizar</span></div>
+      <main id="main" tabindex="-1"></main>
+      <nav class="bottom-nav" id="bottom-nav" aria-label="Navegação principal"></nav>
+    </div>
+  </div><div id="modal-root"></div></div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script>// Gerado dos SVGs em prototype/assets/. Use npm run build.
+const csfxBrand = Object.freeze({"horizontal":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 750 184\" role=\"img\" aria-label=\"Colégio São Francisco Xavier\"><title>Colégio São Francisco Xavier</title><g fill=\"#016eae\"><path fill-rule=\"evenodd\" d=\"M108.00,80.00C99.00,80.00 90.00,80.00 81.00,80.00C78.67,75.33 77.49,69.88 74.00,66.00C64.71,55.68 42.65,57.31 36.00,70.00C25.43,90.17 26.98,119.93 34.00,141.00C38.39,154.16 57.27,160.22 69.00,153.00C77.90,147.53 76.78,145.12 81.00,135.00C90.00,135.00 99.00,135.00 108.00,135.00C105.82,148.08 106.74,150.94 97.00,163.00C78.50,185.91 38.65,185.65 19.00,166.00C-0.93,146.07 2.75,112.02 4.00,87.00C5.02,66.60 14.06,45.98 35.00,39.00C65.34,28.89 108.00,41.69 108.00,80.00ZM124.00,160.00C129.33,154.67 133.97,148.53 140.00,144.00C141.10,143.18 142.86,144.24 144.00,145.00C152.28,150.52 145.68,152.20 159.00,154.00C168.96,155.35 196.48,160.32 201.00,143.00C208.25,115.22 169.11,119.18 155.00,116.00C132.43,110.92 122.96,83.09 131.00,63.00C141.99,35.52 177.24,28.91 203.00,38.00C204.19,38.42 224.00,45.52 224.00,53.00C218.67,58.00 213.74,63.47 208.00,68.00C204.95,70.41 201.38,63.93 198.00,62.00C185.71,54.97 161.02,56.09 156.00,72.00C151.79,85.32 163.08,91.87 174.00,94.00C195.55,98.21 220.81,95.90 227.00,123.00C228.56,129.83 228.24,137.00 228.00,144.00C227.91,146.75 227.13,149.49 226.00,152.00C213.02,180.84 175.54,186.18 148.00,177.00C143.35,175.45 124.00,168.08 124.00,160.00ZM247.00,38.00C278.00,38.00 309.00,38.00 340.00,38.00C339.67,46.00 339.33,54.00 339.00,62.00C317.33,62.33 295.67,62.67 274.00,63.00C274.33,74.00 274.67,85.00 275.00,96.00C293.33,96.33 311.67,96.67 330.00,97.00C329.67,105.00 329.33,113.00 329.00,121.00C311.00,121.00 293.00,121.00 275.00,121.00C274.67,140.00 274.33,159.00 274.00,178.00C265.00,177.67 256.00,177.33 247.00,177.00C247.00,130.67 247.00,84.33 247.00,38.00ZM354.00,161.00C363.26,142.47 352.80,162.29 390.00,124.00C390.79,123.19 395.21,116.39 396.00,116.00C400.89,113.56 402.32,119.92 406.00,121.00C409.71,122.09 418.04,121.83 422.00,119.00C422.92,118.35 424.16,113.36 427.00,116.00C454.05,141.20 470.00,142.98 470.00,170.00C454.44,201.13 418.10,147.68 413.00,143.00C411.38,141.51 406.51,145.49 406.00,146.00C395.99,156.01 387.58,167.60 377.00,177.00C370.40,182.87 355.47,179.56 354.00,170.00C353.54,167.03 354.00,164.00 354.00,161.00Z\"/></g><g fill=\"#ef5941\"><circle cx=\"411.5\" cy=\"23.5\" r=\"21.5\"/><path fill-rule=\"evenodd\" d=\"M354.00,47.00C369.41,16.18 401.90,66.94 409.00,73.00C410.52,74.30 413.49,74.31 415.00,73.00C417.80,70.57 443.08,29.89 462.00,38.00C472.08,42.32 471.75,53.88 467.00,61.00C463.36,66.47 460.49,65.51 458.00,68.00C455.68,70.32 451.57,78.00 448.00,78.00C448.00,83.13 440.74,85.26 438.00,88.00C431.33,94.67 426.55,103.34 419.00,109.00C416.54,110.84 413.07,111.20 410.00,111.00C401.05,110.40 393.44,95.44 390.00,92.00C382.05,84.05 373.95,75.95 366.00,68.00C365.53,67.53 364.53,68.40 364.00,68.00C356.11,62.08 354.00,56.35 354.00,47.00Z\"/></g><g fill=\"#ee4037\"><path fill-rule=\"evenodd\" d=\"M390.00,92.00C396.00,86.00 401.02,78.83 408.00,74.00C410.19,72.48 413.78,72.52 416.00,74.00C421.30,77.53 424.35,83.64 429.00,88.00C435.92,94.49 427.98,80.96 434.00,93.00C428.28,98.72 414.96,115.97 405.00,108.00C404.48,107.58 405.47,106.47 405.00,106.00C400.16,101.16 394.65,97.01 390.00,92.00Z\"/></g><g transform=\"translate(502 35) scale(.83)\" fill=\"#016eae\"><path fill-rule=\"evenodd\" d=\"M10.00,32.00C15.03,34.01 15.88,34.67 19.00,30.00C20.67,30.00 22.33,30.00 24.00,30.00C22.35,36.61 17.97,39.00 11.00,38.00C10.50,37.93 6.04,33.78 5.00,33.00C5.00,31.67 5.32,30.29 5.00,29.00C4.92,28.68 4.04,29.33 4.00,29.00C3.67,26.02 3.67,22.98 4.00,20.00C4.04,19.67 4.92,20.32 5.00,20.00C6.92,12.33 7.95,9.77 19.00,11.00C19.74,11.08 20.33,11.67 21.00,12.00C21.13,12.07 25.37,18.18 24.00,19.00C22.57,19.86 20.55,19.62 19.00,19.00C18.38,18.75 19.30,17.60 19.00,17.00C18.46,15.93 17.14,15.38 16.00,15.00C14.71,14.57 10.04,16.33 10.00,17.00C9.67,21.99 10.00,27.00 10.00,32.00ZM7.00,62.00C7.00,69.75 10.44,67.43 19.00,70.00C20.35,70.41 20.82,72.22 22.00,73.00C22.00,75.33 22.33,77.69 22.00,80.00C21.85,81.02 18.16,82.42 17.00,83.00C12.61,85.20 7.30,84.30 4.00,81.00C3.03,80.03 6.67,79.67 8.00,80.00C8.32,80.08 7.70,80.85 8.00,81.00C10.03,82.02 12.93,82.51 16.00,82.00C19.54,81.41 19.78,76.90 19.00,73.00C14.91,71.98 9.98,71.98 7.00,69.00C6.09,68.09 3.38,64.62 4.00,64.00C4.97,63.03 4.67,61.33 5.00,60.00C6.04,55.84 17.00,57.50 18.00,58.00C18.60,58.30 19.63,57.45 20.00,58.00C20.55,58.83 20.32,60.05 20.00,61.00C19.62,62.14 18.19,59.17 17.00,59.00C8.65,57.81 11.80,58.80 7.00,62.00ZM4.00,103.00C9.19,103.00 9.35,110.35 12.00,113.00C13.25,114.25 13.96,110.06 14.00,110.00C14.41,109.38 15.59,109.62 16.00,109.00C16.87,107.70 16.72,100.15 21.00,103.00C21.55,103.37 21.30,104.40 21.00,105.00C20.64,105.73 17.75,108.76 17.00,110.00C16.29,111.18 16.71,112.82 16.00,114.00C15.62,114.64 14.41,114.38 14.00,115.00C12.77,116.84 16.28,118.92 17.00,120.00C18.15,121.72 16.85,122.28 18.00,124.00C19.40,126.09 22.00,127.72 22.00,130.00C17.05,130.00 17.87,125.81 16.00,123.00C15.59,122.38 14.41,122.62 14.00,122.00C13.80,121.70 13.51,119.00 13.00,119.00C10.47,119.00 9.01,125.48 8.00,127.00C7.68,127.47 4.84,131.25 4.00,130.00C1.46,126.19 5.00,127.50 6.00,126.00C7.25,124.12 6.52,122.95 8.00,120.00C8.32,119.36 10.62,117.75 11.00,117.00C12.05,114.89 8.88,113.33 8.00,112.00C7.63,111.45 8.30,110.60 8.00,110.00C7.30,108.61 4.00,105.27 4.00,103.00ZM24.00,128.00C26.91,128.00 23.87,128.33 26.00,123.00C27.34,119.66 30.10,114.69 31.00,112.00C33.00,105.99 31.39,107.23 33.00,104.00C35.60,98.80 38.39,110.00 39.00,110.00C39.00,113.40 42.32,117.95 43.00,120.00C43.64,121.92 43.36,124.08 44.00,126.00C44.43,127.30 45.61,128.77 45.00,130.00C44.46,131.07 42.38,129.14 42.00,128.00C41.81,127.42 41.84,124.07 41.00,124.00C37.01,123.67 32.99,123.67 29.00,124.00C26.90,124.18 28.32,128.35 27.00,130.00C26.25,130.94 24.00,129.20 24.00,128.00ZM26.00,80.00C28.05,80.00 28.50,73.51 29.00,72.00C29.30,71.11 30.70,70.89 31.00,70.00C32.18,66.45 32.63,63.73 34.00,61.00C34.07,60.87 34.48,53.48 38.00,57.00C38.71,57.71 37.68,59.05 38.00,60.00C38.57,61.70 39.65,63.24 40.00,65.00C43.20,65.00 39.89,64.67 42.00,71.00C42.30,71.89 43.70,72.11 44.00,73.00C45.45,77.35 43.55,74.65 45.00,79.00C45.57,80.70 47.67,82.33 47.00,84.00C46.63,84.93 44.55,84.83 44.00,84.00C42.88,82.31 44.86,78.80 43.00,78.00C25.82,70.64 32.14,78.48 28.00,84.00C27.11,85.19 26.00,81.49 26.00,80.00ZM28.00,18.00C30.37,18.00 27.89,18.33 29.00,15.00C29.14,14.58 33.81,11.02 34.00,11.00C48.97,9.34 48.87,18.92 48.00,32.00C47.95,32.74 47.00,33.25 47.00,34.00C45.11,34.00 43.10,37.84 42.00,38.00C39.67,38.33 37.11,38.05 35.00,37.00C33.77,36.39 32.23,36.61 31.00,36.00C30.15,35.57 30.50,34.00 30.00,33.00C26.99,26.98 28.00,38.15 28.00,18.00ZM30.00,119.00C30.00,123.29 33.60,122.68 39.00,122.00C40.94,121.76 38.00,116.08 38.00,114.00C35.64,114.00 36.97,109.46 36.00,108.00C35.63,107.45 34.30,107.40 34.00,108.00C33.09,109.81 33.64,112.08 33.00,114.00C32.70,114.89 31.30,115.11 31.00,116.00C29.89,119.33 32.37,119.00 30.00,119.00ZM31.00,51.00C32.82,51.00 35.71,51.00 38.00,51.00C38.00,53.77 37.70,49.85 40.00,51.00C40.60,51.30 40.66,52.93 40.00,53.00C30.67,54.04 31.00,54.79 31.00,51.00ZM32.00,71.00C32.00,76.95 34.20,75.90 36.00,75.00C37.81,74.10 39.00,77.58 39.00,75.00C45.30,75.00 38.29,67.88 38.00,67.00C37.51,65.52 38.11,63.55 37.00,63.00C32.34,60.67 35.19,71.00 32.00,71.00ZM33.00,20.00C33.00,25.89 32.68,28.04 34.00,32.00C34.54,33.62 41.00,34.74 41.00,32.00C46.53,29.24 43.27,20.54 42.00,18.00C41.70,17.40 42.47,16.47 42.00,16.00C40.51,14.51 35.32,14.36 34.00,17.00C32.33,20.33 35.56,20.00 33.00,20.00ZM46.00,103.00C47.00,103.00 48.29,102.29 49.00,103.00C49.71,103.71 48.68,105.05 49.00,106.00C49.78,108.34 52.33,112.64 53.00,115.00C53.27,115.95 53.54,122.27 55.00,123.00C58.27,124.63 56.60,121.21 57.00,120.00C57.11,119.68 57.89,120.32 58.00,120.00C60.15,113.54 59.85,110.46 62.00,104.00C63.60,99.19 70.11,110.00 63.00,110.00C63.00,115.48 59.68,120.81 58.00,125.00C57.50,126.25 58.45,131.73 55.00,130.00C53.60,129.30 52.84,123.09 52.00,121.00C49.46,114.65 47.44,110.22 46.00,103.00ZM51.00,62.00C51.98,62.00 54.45,57.19 56.00,57.00C66.25,55.72 68.90,59.00 70.00,70.00C70.03,70.33 69.04,69.67 69.00,70.00C68.67,72.98 69.00,76.00 69.00,79.00C67.05,79.00 68.15,81.43 67.00,82.00C63.43,83.79 57.47,85.36 53.00,82.00C52.47,81.60 53.37,80.55 53.00,80.00C52.59,79.38 51.08,79.74 51.00,79.00C50.37,73.37 51.00,67.67 51.00,62.00ZM53.00,65.00C53.00,71.46 52.24,84.44 62.00,82.00C62.62,81.84 64.53,79.74 66.00,79.00C66.00,71.79 70.72,56.71 57.00,59.00C55.23,59.30 53.86,65.00 53.00,65.00ZM54.00,11.00C55.67,11.00 57.33,11.00 59.00,11.00C59.00,18.33 59.00,25.67 59.00,33.00C68.95,33.00 71.00,30.42 71.00,38.00C65.33,38.00 59.67,38.00 54.00,38.00C54.00,29.00 54.00,20.00 54.00,11.00ZM70.00,103.00C80.96,103.00 82.39,129.00 72.00,129.00C72.00,129.67 70.05,129.66 70.00,129.00C69.36,120.36 70.00,111.67 70.00,103.00ZM76.00,11.00C82.01,11.00 91.31,6.63 94.00,12.00C95.84,15.69 86.11,14.63 82.00,15.00C79.65,15.21 81.00,19.64 81.00,22.00C84.67,22.00 88.33,22.00 92.00,22.00C92.00,23.33 92.00,24.67 92.00,26.00C81.08,26.00 81.00,23.79 81.00,33.00C85.00,33.00 89.01,32.67 93.00,33.00C94.81,33.15 92.88,35.88 93.00,36.00C93.24,36.24 94.00,35.67 94.00,36.00C94.00,42.04 82.04,38.00 76.00,38.00C76.00,29.00 76.00,20.00 76.00,11.00ZM81.00,103.00C89.92,103.00 94.84,100.84 98.00,104.00C101.31,107.31 88.68,105.00 84.00,105.00C84.00,108.33 84.00,111.67 84.00,115.00C91.21,115.00 93.61,113.61 96.00,116.00C98.60,118.60 88.67,116.67 85.00,117.00C84.67,117.03 85.24,117.76 85.00,118.00C82.63,120.37 84.00,124.65 84.00,128.00C88.67,128.00 93.39,127.29 98.00,128.00C98.74,128.11 97.74,129.91 97.00,130.00C91.70,130.62 86.33,130.00 81.00,130.00C81.00,121.00 81.00,112.00 81.00,103.00ZM83.00,5.00C84.05,5.00 83.10,2.54 84.00,2.00C89.51,-1.31 90.26,3.00 88.00,3.00C88.00,5.95 83.00,11.93 83.00,5.00ZM86.00,57.00C94.92,57.00 99.84,54.84 103.00,58.00C106.31,61.31 93.68,59.00 89.00,59.00C89.00,62.35 87.63,66.63 90.00,69.00C90.24,69.24 89.67,69.97 90.00,70.00C93.67,70.33 103.60,68.40 101.00,71.00C98.61,73.39 96.21,72.00 89.00,72.00C89.00,75.67 89.33,79.35 89.00,83.00C88.91,84.00 86.07,84.00 86.00,83.00C85.36,74.36 86.00,65.67 86.00,57.00ZM118.00,19.00C116.33,19.00 114.63,19.33 113.00,19.00C112.41,18.88 112.28,16.28 112.00,16.00C109.51,13.51 103.29,15.84 103.00,19.00C102.82,21.02 102.34,31.67 105.00,33.00C109.79,35.39 113.00,32.01 113.00,27.00C111.33,27.00 109.67,27.00 108.00,27.00C108.00,25.67 108.00,24.33 108.00,23.00C111.33,23.00 114.67,23.00 118.00,23.00C118.00,32.58 116.45,39.64 105.00,38.00C104.67,37.95 105.30,37.15 105.00,37.00C103.90,36.45 100.45,35.91 100.00,35.00C97.55,30.11 97.03,20.92 99.00,15.00C99.41,13.77 102.69,12.65 104.00,12.00C104.30,11.85 103.67,11.04 104.00,11.00C111.79,10.13 116.01,11.04 118.00,19.00ZM104.00,103.00C115.89,103.00 123.85,101.07 122.00,114.00C121.56,117.05 115.53,115.59 117.00,120.00C117.30,120.89 118.58,121.16 119.00,122.00C119.61,123.23 119.29,124.82 120.00,126.00C120.95,127.58 124.61,126.08 122.00,130.00C120.82,131.78 117.95,127.91 117.00,126.00C116.70,125.40 117.30,124.60 117.00,124.00C116.85,123.70 116.15,124.30 116.00,124.00C112.90,117.79 116.72,118.00 107.00,118.00C107.00,121.35 107.50,125.00 106.00,128.00C105.70,128.60 106.47,129.53 106.00,130.00C105.53,130.47 104.05,130.66 104.00,130.00C103.34,121.02 104.00,112.00 104.00,103.00ZM107.00,105.00C107.00,113.60 104.78,117.54 114.00,116.00C115.77,115.70 117.20,114.00 119.00,114.00C120.84,104.82 116.43,105.00 107.00,105.00ZM108.00,57.00C117.31,57.00 127.00,54.44 127.00,66.00C127.00,66.96 123.69,70.31 123.00,71.00C122.33,71.67 120.33,72.33 121.00,73.00C122.50,74.50 125.35,79.06 126.00,81.00C126.32,81.95 126.55,83.17 126.00,84.00C124.29,86.57 122.08,79.16 122.00,79.00C119.53,74.06 119.32,72.00 111.00,72.00C111.00,75.67 111.33,79.35 111.00,83.00C110.91,84.00 108.07,84.00 108.00,83.00C107.36,74.36 108.00,65.67 108.00,57.00ZM111.00,60.00C111.00,65.22 109.73,69.35 113.00,70.00C114.45,70.29 122.00,69.46 122.00,68.00C125.26,66.37 124.72,60.02 121.00,59.00C118.11,58.21 114.98,58.67 112.00,59.00C111.53,59.05 111.47,60.00 111.00,60.00ZM124.00,11.00C125.67,11.00 127.33,11.00 129.00,11.00C129.00,20.00 129.00,29.00 129.00,38.00C127.33,38.00 125.67,38.00 124.00,38.00C124.00,29.00 124.00,20.00 124.00,11.00ZM131.00,80.00C133.91,80.00 130.87,80.33 133.00,75.00C133.89,72.78 136.25,69.26 137.00,67.00C138.01,63.98 138.05,59.59 140.00,57.00C140.73,56.02 142.98,57.95 143.00,58.00C144.22,60.44 146.00,65.25 146.00,68.00C148.37,68.00 145.89,67.67 147.00,71.00C147.24,71.72 149.78,75.33 150.00,76.00C150.93,78.79 150.19,80.19 152.00,82.00C152.67,82.67 150.67,84.67 150.00,84.00C142.24,76.24 154.55,74.74 135.00,78.00C134.34,78.11 135.30,79.40 135.00,80.00C134.33,81.33 133.89,82.81 133.00,84.00C132.11,85.19 131.00,81.49 131.00,80.00ZM135.00,16.00C137.25,16.00 134.83,16.33 136.00,14.00C136.44,13.13 138.11,13.59 139.00,13.00C139.62,12.59 139.27,11.15 140.00,11.00C142.94,10.41 146.02,10.67 149.00,11.00C149.84,11.09 153.81,15.07 154.00,16.00C155.07,21.33 152.12,21.00 155.00,21.00C155.00,26.51 154.96,28.18 154.00,33.00C153.76,34.21 149.56,36.22 148.00,37.00C144.22,38.89 139.02,38.03 136.00,34.00C132.39,29.19 135.00,22.01 135.00,16.00ZM137.00,71.00C137.00,76.16 139.75,77.68 146.00,75.00C146.61,74.74 146.30,73.60 146.00,73.00C145.78,72.56 143.71,67.00 143.00,67.00C143.00,65.33 140.92,61.61 140.00,63.00C139.45,63.83 140.32,65.05 140.00,66.00C139.70,66.89 138.30,67.11 138.00,68.00C136.89,71.33 139.37,71.00 137.00,71.00ZM140.00,17.00C140.00,39.23 138.34,28.34 144.00,34.00C144.33,34.33 144.58,33.21 145.00,33.00C146.23,32.39 148.67,33.33 149.00,32.00C150.21,27.15 149.00,22.00 149.00,17.00C147.96,17.00 146.43,15.14 146.00,15.00C142.80,13.93 142.12,17.00 140.00,17.00ZM157.00,57.00C162.26,57.00 162.49,62.23 165.00,66.00C166.09,67.64 167.91,68.36 169.00,70.00C169.99,71.49 170.18,73.35 171.00,75.00C171.47,75.94 173.88,77.05 174.00,76.00C174.66,70.04 173.67,63.99 174.00,58.00C174.06,56.95 176.92,55.95 177.00,57.00C177.66,65.64 177.33,74.34 177.00,83.00C176.98,83.47 176.00,83.53 176.00,84.00C172.20,84.00 172.53,80.30 171.00,78.00C169.93,76.39 167.51,75.03 167.00,74.00C166.18,72.35 165.99,70.49 165.00,69.00C164.59,68.38 163.38,68.64 163.00,68.00C162.29,66.82 162.82,65.10 162.00,64.00C161.60,63.47 160.07,63.34 160.00,64.00C159.34,69.96 160.33,76.01 160.00,82.00C159.93,83.20 157.09,85.20 157.00,84.00C156.34,75.02 157.00,66.00 157.00,57.00ZM184.00,63.00C185.73,63.00 186.10,57.97 189.00,57.00C189.34,56.89 206.91,56.64 202.00,64.00C200.75,65.87 196.81,59.16 196.00,59.00C183.14,56.43 188.00,72.06 188.00,80.00C189.20,80.00 189.88,81.55 191.00,82.00C192.54,82.62 195.81,81.59 197.00,81.00C197.24,80.88 201.23,74.47 202.00,76.00C204.04,80.08 199.28,81.86 197.00,83.00C193.22,84.89 188.02,84.03 185.00,80.00C181.59,75.46 184.00,68.68 184.00,63.00ZM209.00,59.00C209.05,59.00 211.88,55.43 212.00,57.00C212.66,65.98 212.00,75.00 212.00,84.00C203.25,84.00 209.00,63.92 209.00,59.00ZM221.00,62.00C221.00,69.75 224.44,67.43 233.00,70.00C234.35,70.41 234.82,72.22 236.00,73.00C236.00,82.22 232.68,85.21 223.00,84.00C222.67,83.96 223.32,83.11 223.00,83.00C221.52,82.51 219.55,83.11 219.00,82.00C218.09,80.19 223.08,80.36 225.00,81.00C228.48,82.16 232.82,81.55 234.00,78.00C234.33,77.00 233.47,75.94 233.00,75.00C230.88,70.77 234.48,73.50 227.00,72.00C224.79,71.56 219.43,69.55 219.00,67.00C217.34,57.07 228.72,52.72 235.00,59.00C235.97,59.97 232.33,60.33 231.00,60.00C230.68,59.92 231.33,59.05 231.00,59.00C222.65,57.81 225.80,58.80 221.00,62.00ZM254.00,59.00C245.52,59.00 250.32,58.46 245.00,62.00C245.00,65.65 244.49,71.44 245.00,74.00C245.64,77.21 244.27,79.18 247.00,81.00C249.10,82.40 252.81,82.09 255.00,81.00C255.30,80.85 259.56,74.68 260.00,76.00C260.93,78.79 257.04,83.71 255.00,84.00C241.61,85.91 237.11,71.78 243.00,60.00C243.56,58.88 245.85,58.57 247.00,58.00C250.72,56.14 254.84,56.84 257.00,59.00C258.41,60.41 262.17,59.65 260.00,64.00C259.55,64.89 257.83,64.55 257.00,64.00C256.45,63.63 257.30,62.60 257.00,62.00C256.37,60.74 254.78,60.18 254.00,59.00ZM266.00,64.00C266.76,64.00 268.28,59.29 270.00,58.00C271.75,56.69 278.39,56.80 280.00,57.00C284.84,57.60 288.60,77.00 284.00,77.00C284.00,85.42 270.90,86.49 267.00,80.00C266.49,79.14 267.32,77.95 267.00,77.00C266.89,76.68 266.03,77.33 266.00,77.00C265.67,72.68 266.00,68.33 266.00,64.00ZM269.00,63.00C269.00,68.01 267.76,73.52 270.00,78.00C270.30,78.60 269.53,79.53 270.00,80.00C270.47,80.47 271.40,79.70 272.00,80.00C274.53,81.26 276.75,83.19 281.00,80.00C281.53,79.60 280.70,78.60 281.00,78.00C281.15,77.70 281.98,78.33 282.00,78.00C282.33,73.01 282.00,68.00 282.00,63.00C281.07,63.00 279.31,59.26 278.00,59.00C275.83,58.57 270.73,59.54 270.00,61.00C268.83,63.33 271.25,63.00 269.00,63.00Z\"/></g></svg>","compact":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 475 184\" role=\"img\" aria-label=\"Colégio São Francisco Xavier\"><title>Colégio São Francisco Xavier</title><g fill=\"#016eae\"><path fill-rule=\"evenodd\" d=\"M108.00,80.00C99.00,80.00 90.00,80.00 81.00,80.00C78.67,75.33 77.49,69.88 74.00,66.00C64.71,55.68 42.65,57.31 36.00,70.00C25.43,90.17 26.98,119.93 34.00,141.00C38.39,154.16 57.27,160.22 69.00,153.00C77.90,147.53 76.78,145.12 81.00,135.00C90.00,135.00 99.00,135.00 108.00,135.00C105.82,148.08 106.74,150.94 97.00,163.00C78.50,185.91 38.65,185.65 19.00,166.00C-0.93,146.07 2.75,112.02 4.00,87.00C5.02,66.60 14.06,45.98 35.00,39.00C65.34,28.89 108.00,41.69 108.00,80.00ZM124.00,160.00C129.33,154.67 133.97,148.53 140.00,144.00C141.10,143.18 142.86,144.24 144.00,145.00C152.28,150.52 145.68,152.20 159.00,154.00C168.96,155.35 196.48,160.32 201.00,143.00C208.25,115.22 169.11,119.18 155.00,116.00C132.43,110.92 122.96,83.09 131.00,63.00C141.99,35.52 177.24,28.91 203.00,38.00C204.19,38.42 224.00,45.52 224.00,53.00C218.67,58.00 213.74,63.47 208.00,68.00C204.95,70.41 201.38,63.93 198.00,62.00C185.71,54.97 161.02,56.09 156.00,72.00C151.79,85.32 163.08,91.87 174.00,94.00C195.55,98.21 220.81,95.90 227.00,123.00C228.56,129.83 228.24,137.00 228.00,144.00C227.91,146.75 227.13,149.49 226.00,152.00C213.02,180.84 175.54,186.18 148.00,177.00C143.35,175.45 124.00,168.08 124.00,160.00ZM247.00,38.00C278.00,38.00 309.00,38.00 340.00,38.00C339.67,46.00 339.33,54.00 339.00,62.00C317.33,62.33 295.67,62.67 274.00,63.00C274.33,74.00 274.67,85.00 275.00,96.00C293.33,96.33 311.67,96.67 330.00,97.00C329.67,105.00 329.33,113.00 329.00,121.00C311.00,121.00 293.00,121.00 275.00,121.00C274.67,140.00 274.33,159.00 274.00,178.00C265.00,177.67 256.00,177.33 247.00,177.00C247.00,130.67 247.00,84.33 247.00,38.00ZM354.00,161.00C363.26,142.47 352.80,162.29 390.00,124.00C390.79,123.19 395.21,116.39 396.00,116.00C400.89,113.56 402.32,119.92 406.00,121.00C409.71,122.09 418.04,121.83 422.00,119.00C422.92,118.35 424.16,113.36 427.00,116.00C454.05,141.20 470.00,142.98 470.00,170.00C454.44,201.13 418.10,147.68 413.00,143.00C411.38,141.51 406.51,145.49 406.00,146.00C395.99,156.01 387.58,167.60 377.00,177.00C370.40,182.87 355.47,179.56 354.00,170.00C353.54,167.03 354.00,164.00 354.00,161.00Z\"/></g><g fill=\"#ef5941\"><circle cx=\"411.5\" cy=\"23.5\" r=\"21.5\"/><path fill-rule=\"evenodd\" d=\"M354.00,47.00C369.41,16.18 401.90,66.94 409.00,73.00C410.52,74.30 413.49,74.31 415.00,73.00C417.80,70.57 443.08,29.89 462.00,38.00C472.08,42.32 471.75,53.88 467.00,61.00C463.36,66.47 460.49,65.51 458.00,68.00C455.68,70.32 451.57,78.00 448.00,78.00C448.00,83.13 440.74,85.26 438.00,88.00C431.33,94.67 426.55,103.34 419.00,109.00C416.54,110.84 413.07,111.20 410.00,111.00C401.05,110.40 393.44,95.44 390.00,92.00C382.05,84.05 373.95,75.95 366.00,68.00C365.53,67.53 364.53,68.40 364.00,68.00C356.11,62.08 354.00,56.35 354.00,47.00Z\"/></g><g fill=\"#ee4037\"><path fill-rule=\"evenodd\" d=\"M390.00,92.00C396.00,86.00 401.02,78.83 408.00,74.00C410.19,72.48 413.78,72.52 416.00,74.00C421.30,77.53 424.35,83.64 429.00,88.00C435.92,94.49 427.98,80.96 434.00,93.00C428.28,98.72 414.96,115.97 405.00,108.00C404.48,107.58 405.47,106.47 405.00,106.00C400.16,101.16 394.65,97.01 390.00,92.00Z\"/></g></svg>","blue":"#016eae","red":"#ef5941"});
+</script>
+  <script>'use strict';
+const paths={home:'<path d="m3 10 9-7 9 7v10H7V10"/><path d="M10 20v-7h4v7"/>',calendar:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 11h18m-13 4h1m3 0h1m3 0h1m-9 3h1m3 0h1"/>',access:'<path d="M10 4H4v16h6m5-13 5 5-5 5M8 12h12"/>',message:'<path d="M21 11a9 9 0 0 1-9 9H4l-2 2V11a9 9 0 0 1 19 0Z"/><path d="M7 11h.01m5 0h.01m5 0h.01"/>',book:'<path d="M12 5C8 2 3 4 3 4v15s5-2 9 1c4-3 9-1 9-1V4s-5-2-9 1Zm0 0v15"/>',grades:'<path d="M9 3h6v3H9zM6 4H4v17h16V4h-2M7 11l2 2 4-4m-6 8h10"/>',file:'<path d="M14 2H5v20h14V7Zm0 0v6h5M8 12h8m-8 4h8"/>',wallet:'<rect x="3" y="5" width="18" height="15" rx="3"/><path d="M3 8h17m-4 4h5v5h-5zM6 5V3h12v2"/>',card:'<rect x="2" y="4" width="20" height="16" rx="3"/><circle cx="8" cy="10" r="2"/><path d="M5 16c0-4 6-4 6 0m3-6h5m-5 4h5"/>',phone:'<path d="m8 3 3 5-3 3c1 3 2 4 5 5l3-3 5 3c-1 7-8 6-14 0S0 4 8 3Z"/>',link:'<path d="m10 8 3-3a5 5 0 0 1 7 7l-3 3m-3 1-3 3a5 5 0 0 1-7-7l3-3m2 6 6-6"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',wall:'<path d="M4 4h16v16H4zm4 0v16m0-10h12m-8 4h5m-5 3h5"/>',bell:'<path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-12 9h12m-8 4h4"/>',search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>',chevron:'<path d="m9 5 7 7-7 7"/>',down:'<path d="m6 9 6 6 6-6"/>',back:'<path d="m15 5-7 7 7 7"/>',close:'<path d="m6 6 12 12M18 6 6 18"/>',plus:'<path d="M12 4v16M4 12h16"/>',check:'<path d="m5 12 4 4L19 6"/>',shield:'<path d="m12 2 9 4v6c0 6-9 10-9 10S3 18 3 12V6Zm-4 10 3 3 5-6"/>',download:'<path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/>',filter:'<path d="M4 6h16M7 12h10m-7 6h4"/>',logout:'<path d="M9 3H3v18h6m6-15 6 6-6 6M8 12h13"/>',star:'<path d="m12 2 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1Z"/>',leaf:'<path d="M20 3c1 14-6 18-12 14S3 3 20 3ZM4 21 16 8"/>',send:'<path d="m3 3 19 9-19 9 4-9Zm4 9h15"/>',heart:'<path d="M12 21S2 15 2 8a5 5 0 0 1 10-2 5 5 0 0 1 10 2c0 7-10 13-10 13Z"/>',more:'<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>',spark:'<path d="m12 2 3 7 7 3-7 3-3 7-3-7-7-3 7-3Zm7 0 1 3 3 1"/>',monitor:'<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4m-5 0h10"/>',mobile:'<rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 18h4"/>',school:'<path d="m2 10 10-7 10 7m-17-1v12h14V9m-9 12v-7h4v7M10 8h4"/>',menu:'<path d="M4 6h16M4 12h16M4 18h16"/>'};
+const icon=(name,cls='')=>`<svg class="icon ${cls}" viewBox="0 0 24 24" aria-hidden="true">${paths[name]||paths.book}</svg>`;
+const $=s=>document.querySelector(s);
+const $$=s=>document.querySelectorAll(s);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const students=[{id:'alice',name:'Alice Oliveira',short:'Alice',initials:'AO',class:'1ª série · Turma 101',course:'Ensino Médio',grade:87},{id:'lucas',name:'Lucas Oliveira',short:'Lucas',initials:'LO',class:'7º ano · Turma 702',course:'Ensino Fundamental',grade:91}];
+const storageKey='csfx-prototipo-v1';
+let saved={};try{saved=JSON.parse(localStorage.getItem(storageKey)||'{}')}catch{}
+let state={student:saved.student||0,read:saved.read||[],liked:saved.liked||[],conversations:saved.conversations||[],page:'home',detail:'',date:'2026-12-03',month:11,year:2026,msgTab:'active',financeFilter:'open',gradeYear:'2026',irYear:'2025',from:'2026-11-23',to:'2026-12-03',docCategory:'all',wallCategory:'all',search:'',cardBack:false,session:true};
+const persist=()=>{try{localStorage.setItem(storageKey,JSON.stringify({student:state.student,read:state.read,liked:state.liked,conversations:state.conversations}))}catch{}};
+state.student=Number.isInteger(state.student)&&students[state.student]?state.student:0;
+const student=()=>students[state.student];
+const modules=[['home','Início','home'],['calendar','Agenda','calendar'],['messages','Mensagens','message'],['wall','Mural da escola','wall'],['grades','Notas e faltas','grades'],['pedagogical','Acompanhamento','book'],['documents','Documentos','file'],['schedule','Horários','clock'],['access','Entradas e saídas','access'],['student_card','Carteirinha','card'],['finance','Financeiro','wallet'],['income_tax','Imposto de renda','file'],['contacts','Fale com a escola','phone'],['links','Plataformas','link']];
+const titles=Object.fromEntries(modules.map(m=>[m[0],m[1]]));Object.assign(titles,{notifications:'Notificações',lesson_plan:'Programa de aula',publication:'Publicação',conversation:'Conversa'});
+const publications=[{id:'encontro',cat:'Comunidade',date:'02 DEZ',title:'O futuro se constrói em conjunto.',summary:'Um encontro para conversar sobre o próximo ano letivo.',icon:'school',color:'',body:'Família e escola têm muito a construir juntas. Convidamos você para um encontro sobre os projetos, as descobertas e os caminhos do próximo ano letivo.',extra:'Nosso encontro será em 10 de dezembro, às 18h30, no auditório da escola. Vamos apresentar as novidades e abrir espaço para ouvir suas ideias.'},{id:'ciencia',cat:'Vida escolar',date:'01 DEZ',title:'Pequenas perguntas. Grandes descobertas.',summary:'Conheça os projetos da nossa mostra de ciências.',icon:'spark',color:'mint',body:'A curiosidade ganhou espaço na nossa mostra de ciências. Estudantes de todas as turmas transformaram perguntas do dia a dia em experiências, projetos e novas possibilidades.',extra:'As apresentações estarão abertas às famílias na sexta-feira, das 14h às 17h. Venha conhecer o que estamos descobrindo juntos.'},{id:'ferias',cat:'Comunicados',date:'30 NOV',title:'Um novo ciclo está chegando.',summary:'Confira as datas de encerramento e o calendário de férias.',icon:'leaf',color:'peach',body:'Estamos chegando ao fim de mais um ciclo de aprendizagem. Preparamos um calendário para ajudar sua família a organizar as próximas semanas.',extra:'As atividades regulares vão até 11 de dezembro. O atendimento da secretaria segue em horário especial. Consulte os documentos para ver a programação completa.'}];
+const documents=[{id:'calendario',title:'Calendário escolar 2027',date:'2026-12-03',category:'Comunicados',desc:'Datas importantes para o próximo ciclo'},{id:'circular',title:'Encontro de famílias',date:'2026-12-02',category:'Circulares',desc:'Programação e orientações do encontro'},{id:'semanal',title:'Agenda da semana',date:'2026-12-01',category:'Pedagógico',desc:'Atividades e conteúdos da turma'},{id:'matricula',title:'Guia de rematrícula',date:'2026-11-25',category:'Comunicados',desc:'Tudo sobre o ano letivo de 2027'}];
+const notifications=[{id:'n1',module:'wall',title:'Tem novidade no mural',text:'O encontro de famílias já tem data marcada.',time:'Hoje, 08:30',icon:'wall'},{id:'n2',module:'access',title:'Chegou bem à escola',text:'Uma nova entrada foi registrada na portaria.',time:'Hoje, 07:02',icon:'access'},{id:'n3',module:'pedagogical',title:'Uma conquista para compartilhar',text:'A equipe pedagógica enviou um novo registro.',time:'Ontem, 15:40',icon:'star'}];
+const brDate=d=>new Date(d+'T12:00:00').toLocaleDateString('pt-BR');
+const longDate=d=>new Date(d+'T12:00:00').toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
+const money=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const pill=(t,c='')=>`<span class="pill ${c}">${t}</span>`;
+const btn=(text,action,id='',cls='')=>`<button class="btn ${cls}" data-action="${action}" data-id="${esc(id)}">${text}</button>`;
+function pageHeading(title,sub,action=''){return `<div class="page-heading"><div><h1>${title}</h1><p>${sub}</p></div>${action}</div>`}
+function empty(title,sub,ico='search'){return `<div class="empty">${icon(ico)}<h3>${title}</h3><p>${sub}</p></div>`}
+function dateFilters(){return `<div class="toolbar"><input type="date" aria-label="Data inicial" data-change="from" value="${state.from}"><span class="muted small">até</span><input type="date" aria-label="Data final" data-change="to" value="${state.to}"><button class="btn secondary" data-action="reset-dates">${icon('calendar')} Últimos dias</button></div>`}
+function brandLogo(variant='horizontal',className=''){return `<span class="brand-logo ${className}">${csfxBrand[variant]}</span>`}
+function shell(){
+const groups=[['Seu dia',modules.slice(0,4)],['Vida escolar',modules.slice(4,10)],['Serviços',modules.slice(10)]];
+$('#sidebar').innerHTML=`<div class="brand">${brandLogo()}</div>${groups.map(([label,items])=>`<div class="nav-group"><div class="nav-label">${label}</div>${items.map(([id,title,ico])=>`<button class="nav-item ${state.page===id?'active':''}" data-nav="${id}" ${state.page===id?'aria-current="page"':''}>${icon(ico)}${title}${id==='messages'&&state.conversations.filter(c=>c.status==='active'&&c.student===state.student).length?`<span class="nav-count">${state.conversations.filter(c=>c.status==='active'&&c.student===state.student).length}</span>`:''}</button>`).join('')}</div>`).join('')}<div class="sidebar-bottom"><div class="guardian"><div class="avatar">MO</div><div><strong>Marina Oliveira</strong><small>Responsável</small></div><button aria-label="Fazer logout" data-action="logout" style="margin-left:auto;color:#9ca4b4">${icon('logout')}</button></div></div>`;
+$('#topbar').innerHTML=`<div class="breadcrumb">Família <span>/</span> <strong>${titles[state.page]||'Início'}</strong></div><div class="mobile-menu"><button class="mobile-brand" data-nav="home" aria-label="Ir para início">${brandLogo('compact')}</button></div><div class="top-actions"><button class="icon-button search-top" data-action="global-search" aria-label="Buscar no aplicativo">${icon('search')}</button><button class="icon-button" data-nav="notifications" aria-label="Notificações">${icon('bell')}${state.read.length<notifications.length?'<span class="notification-dot"></span>':''}</button><button class="student-switch" data-action="students" aria-label="Trocar estudante"><span class="avatar student-avatar">${student().initials}</span><span class="student-info"><strong>${student().name}</strong><small>${student().class}</small></span>${icon('down')}</button><button class="icon-button mobile-menu" data-action="user-menu" aria-label="Abrir área do usuário">${icon('menu')}</button></div>`;
+const nav=[['home','Início','home'],['calendar','Agenda','calendar'],['messages','Conversas','message'],['grades','Notas','grades'],['menu','Mais','more']];
+const activeTab=nav.some(([id])=>id===state.page)?state.page:state.page==='conversation'?'messages':state.page==='lesson_plan'?'calendar':'menu';
+$('#bottom-nav').style.setProperty('--nav-index',String(nav.findIndex(([id])=>id===activeTab)));
+$('#bottom-nav').innerHTML=nav.map(([id,text,ico])=>`<button class="bottom-item ${activeTab===id?'active':''}" ${id==='menu'?'data-action="menu"':`data-nav="${id}"`} ${activeTab===id?'aria-current="page"':''}>${icon(ico)}${text}</button>`).join('');
+$('#viewport-toggle').innerHTML=icon(document.body.classList.contains('compact')?'monitor':'mobile')+'<span>Ver no celular</span>';
+}
+function heroArt(){return `<svg class="hero-art" viewBox="0 0 240 240" aria-hidden="true"><circle cx="149" cy="122" r="88" fill="none" stroke="var(--color-blue-300)" opacity=".4"/><circle cx="149" cy="122" r="60" fill="none" stroke="var(--color-blue-300)" opacity=".4"/><path d="M103 59c18-6 39 4 46 23 5 16 1 39-13 57-12 15-36 23-50 11-18-16-8-43 8-62 12-13 34-25 57-24" fill="none" stroke="var(--color-blue-200)" stroke-width="27" stroke-linecap="round" transform="rotate(26 130 115)"/><path d="m155 129 29-11 10 37-29 11Z" fill="var(--color-red-200)" transform="rotate(-16 174 140)"/><path d="m158 130 14 3 12-13m-12 13 7 28" fill="none" stroke="var(--color-red-700)" stroke-width="1.2"/><circle cx="86" cy="58" r="8" fill="var(--color-red-200)"/><path d="m190 54 4 10 10 4-10 4-4 10-4-10-10-4 10-4Z" fill="var(--color-blue-100)"/><circle cx="98" cy="185" r="4" fill="var(--color-blue-300)"/></svg>`}
+function week(){return `<div class="mini-calendar">${['D','S','T','Q','Q','S','S'].map((d,i)=>{let date=new Date('2026-11-29T12:00:00');date.setDate(date.getDate()+i);let iso=localISO(date);return `<button class="day-button ${state.date===iso?'selected':''}" data-action="day" data-id="${iso}" aria-label="${longDate(iso)}"><span>${d}</span><strong>${date.getDate()}</strong></button>`}).join('')}</div>`}
+function agendaItems(){let day=new Date(state.date+'T12:00:00').getDate();if([0,6].includes(new Date(state.date+'T12:00:00').getDay()))return empty('Uma pausa na rotina','Não há atividades escolares para este dia.','leaf');return `<button class="agenda-item" data-nav="lesson_plan"><span class="time">07:10</span><span class="event-bar"></span><span class="event-content"><strong>Um dia de descobertas</strong><p>Confira o programa de aula da turma</p></span></button><button class="agenda-item" data-nav="pedagogical"><span class="time">${day%2?'10:00':'09:20'}</span><span class="event-bar green"></span><span class="event-content"><strong>${day%2?'Oficina de escrita':'Laboratório de ciências'}</strong><p>${student().class} · Atividade em grupo</p>${pill('Atividade pedagógica','green')}</span></button><button class="agenda-item" data-nav="access"><span class="time">12:30</span><span class="event-bar orange"></span><span class="event-content"><strong>Saída prevista</strong><p>Acompanhe os registros da portaria</p></span></button>`}
+function newsCard(p){return `<button class="news-card" data-action="publication" data-id="${p.id}"><div class="news-cover ${p.color}">${icon(p.icon)}</div><div class="news-copy"><span class="eyebrow">${p.cat}</span><h3>${p.title}</h3><p>${p.date} · Leitura de 2 min</p></div></button>`}
+const heroHighlights = [
+  { theme: 'blue', eyebrow: 'Família presente. Futuro possível.', title: 'Mais perto de<br>cada conquista.', text: 'A vida escolar, com a leveza que a sua rotina precisa.', action: 'Acompanhar a jornada', route: 'grades', icon: 'spark' },
+  { theme: 'plum', eyebrow: 'Um convite para a sua família', title: 'Um encontro para<br>crescer juntos.', text: '10 de dezembro, às 18h30. Vamos conversar sobre o próximo ciclo?', action: 'Ver o encontro', route: 'publication', detail: 'encontro', icon: 'calendar' },
+  { theme: 'forest', eyebrow: 'Aprender sem limites', title: 'Um mundo novo<br>a cada descoberta.', text: 'Materiais, atividades e plataformas. Tudo pronto para aprender.', action: 'Explorar plataformas', route: 'links', icon: 'book' },
+];
+
+function heroCarousel() {
+  return `<div class="hero-carousel" role="region" aria-label="Destaques da escola" aria-roledescription="carrossel">
+    <div class="hero-track" tabindex="0" aria-label="Arraste para ver os destaques ou use as setas do teclado">
+      ${heroHighlights.map((card, index) => `<article class="hero hero-${card.theme}" role="group" aria-roledescription="slide" aria-label="${index + 1} de ${heroHighlights.length}">
+        <div class="hero-copy"><div class="eyebrow">${card.eyebrow}</div><h2>${card.title}</h2><p>${card.text}</p>
+          <button class="pill hero-cta" data-action="hero-open" data-id="${index}">${icon(card.icon)} ${card.action}</button>
+        </div>${index === 0 ? heroArt() : `<div class="highlight-art highlight-${card.theme}" aria-hidden="true"><span class="highlight-orbit"></span><span class="highlight-tile">${icon(card.icon)}</span><span class="highlight-spark">${icon('spark')}</span></div>`}
+      </article>`).join('')}
+    </div>
+    <div class="carousel-footer"><div class="carousel-dots" role="group" aria-label="Escolher destaque">
+      ${heroHighlights.map((card, index) => `<button class="carousel-dot ${index === 0 ? 'selected' : ''}" data-action="hero-slide" data-id="${index}" aria-label="Mostrar destaque ${index + 1}: ${card.title.replace(/<br>/g, ' ')}" aria-pressed="${index === 0}"></button>`).join('')}
+    </div><span class="carousel-count" aria-live="polite" aria-atomic="true">1 de ${heroHighlights.length}</span></div>
+  </div>`;
+}
+
+function selectHero(index, behavior = 'smooth') {
+  const track = $('.hero-track');
+  if (!track) return;
+  const card = track.children[Math.max(0, Math.min(heroHighlights.length - 1, index))];
+  track.scrollTo({ left: card.offsetLeft - track.children[0].offsetLeft, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : behavior });
+}
+
+function initHeroCarousel() {
+  const track = $('.hero-track');
+  if (!track) return;
+  let frame = 0;
+  let visibleIndex = -1;
+  const update = () => {
+    frame = 0;
+    const step = track.children[1].offsetLeft - track.children[0].offsetLeft;
+    const index = Math.max(0, Math.min(heroHighlights.length - 1, Math.round(track.scrollLeft / step)));
+    if (index === visibleIndex) return;
+    visibleIndex = index;
+    $$('.carousel-dot').forEach((dot, i) => {
+      dot.classList.toggle('selected', i === index);
+      dot.setAttribute('aria-pressed', String(i === index));
+    });
+    $('.carousel-count').textContent = `${index + 1} de ${heroHighlights.length}`;
+  };
+  track.addEventListener('scroll', () => { if (!frame) frame = requestAnimationFrame(update); }, { passive: true });
+  track.addEventListener('keydown', event => {
+    if (event.target !== track) return;
+    const step = track.children[1].offsetLeft - track.children[0].offsetLeft;
+    const current = Math.round(track.scrollLeft / step);
+    const targets = { ArrowRight: current + 1, ArrowLeft: current - 1, Home: 0, End: heroHighlights.length - 1 };
+    if (!(event.key in targets)) return;
+    event.preventDefault();
+    selectHero(targets[event.key]);
+  });
+  let drag = null;
+  let suppressClick = false;
+  track.addEventListener('pointerdown', event => {
+    if (event.pointerType !== 'mouse' || event.button !== 0) return;
+    drag = { id: event.pointerId, x: event.clientX, left: track.scrollLeft, moved: false };
+    suppressClick = false;
+  });
+  track.addEventListener('pointermove', event => {
+    if (!drag) return;
+    const distance = event.clientX - drag.x;
+    if (!drag.moved && Math.abs(distance) < 6) return;
+    if (!drag.moved) {
+      drag.moved = true;
+      track.setPointerCapture(drag.id);
+      track.classList.add('dragging');
+    }
+    event.preventDefault();
+    track.scrollLeft = drag.left - distance;
+  });
+  const endDrag = event => {
+    if (!drag) return;
+    const previous = drag;
+    drag = null;
+    if (previous.moved) {
+      suppressClick = true;
+      if (track.hasPointerCapture(previous.id)) track.releasePointerCapture(previous.id);
+      track.classList.remove('dragging');
+      const step = track.children[1].offsetLeft - track.children[0].offsetLeft;
+      const distance = event.clientX - previous.x;
+      const initial = Math.round(previous.left / step);
+      const target = Math.abs(distance) > 35 ? initial + (distance < 0 ? 1 : -1) : Math.round(track.scrollLeft / step);
+      selectHero(target);
+      setTimeout(() => { suppressClick = false; }, 0);
+    }
+  };
+  track.addEventListener('pointerup', endDrag);
+  track.addEventListener('pointercancel', event => {
+    if (!drag) return;
+    drag = null;
+    track.classList.remove('dragging');
+    selectHero(Math.round(track.scrollLeft / (track.children[1].offsetLeft - track.children[0].offsetLeft)));
+  });
+  track.addEventListener('pointerleave', event => { if (drag && !drag.moved) drag = null; });
+  track.addEventListener('click', event => {
+    if (suppressClick) { event.preventDefault(); event.stopImmediatePropagation(); }
+  }, true);
+}
+
+function home(){return `${pageHeading('Olá, Marina <span style="font-weight:400">☀</span>',`Acompanhe de perto o mundo de ${student().short}.`,`<span class="date-label">${icon('calendar')} Quinta-feira, 3 de dezembro</span>`)}<div class="home-layout"><div class="home-primary">${heroCarousel()}<div class="quick-actions">${[['grades','Notas','grades'],['documents','Documentos','file'],['finance','Financeiro','wallet'],['messages','Conversar','message'],['student_card','Carteirinha','card']].map(([id,title,ico])=>`<button class="quick-action" data-nav="${id}"><span class="quick-icon">${icon(ico)}</span>${title}</button>`).join('')}</div><div class="section-head"><h2>Da escola para você</h2><button class="text-button" data-nav="wall">Ver mural</button></div>${newsCard(publications[0])}<div class="section-head"><h2>Cada passo importa</h2><button class="text-button" data-nav="grades">Ver desempenho</button></div><div class="card"><div class="performance"><div class="ring" style="background:conic-gradient(var(--blue) 0 ${student().grade}%,var(--color-blue-100) ${student().grade}% 100%)"><strong>${student().grade}<span style="font-size:12px">%</span></strong></div><div><strong>Aprendendo e evoluindo</strong><p>Uma visão das notas de ${student().short}.<br>Conheça os resultados de cada disciplina.</p></div></div><button class="card-link" data-nav="pedagogical">Acompanhar a jornada ${icon('book')}</button></div></div><div class="home-secondary"><div class="status-card"><div class="status-top"><span class="status-dot"></span> TUDO CERTO POR AQUI</div><h3>${student().short} já está na escola.</h3><p>Entrada registrada às 07:02.<br>Mais tranquilidade para o seu dia.</p>${icon('shield','large-check')}<div class="status-bottom"><span>Portaria principal</span><button data-nav="access">Ver registros</button></div></div><div class="section-head"><h2>Na agenda de hoje</h2><button class="text-button" data-nav="calendar">Ver agenda</button></div><div class="card">${week()}${agendaItems()}</div></div></div><div class="home-note">${icon('heart')} Família e escola, na mesma direção.</div>`}
+function calendarGrid(){let start=new Date(state.year,state.month,1),offset=start.getDay(),monthName=start.toLocaleDateString('pt-BR',{month:'long',year:'numeric'});return `<div class="card"><div class="month-title"><button class="icon-button" data-action="month" data-id="-1" aria-label="Mês anterior">${icon('back')}</button><strong>${monthName}</strong><button class="icon-button" data-action="month" data-id="1" aria-label="Próximo mês">${icon('chevron')}</button></div><div class="calendar-grid">${['D','S','T','Q','Q','S','S'].map(d=>`<span class="weekday">${d}</span>`).join('')}${Array.from({length:42},(_,i)=>{let d=new Date(state.year,state.month,1-offset+i),iso=localISO(d);return `<button class="calendar-day ${d.getMonth()!==state.month?'other':''} ${iso===state.date?'selected':''} ${iso==='2026-12-03'?'today':''} ${![0,6].includes(d.getDay())?'has-event':''}" data-action="day" data-id="${iso}" aria-label="${longDate(iso)}" aria-pressed="${iso===state.date}">${d.getDate()}</button>`}).join('')}</div></div>`}
+function calendar(){return `${pageHeading('Cada dia, uma descoberta.','Os compromissos da escola, no ritmo da sua família.',btn(icon('calendar')+'Hoje','today','','secondary'))}<div class="calendar-layout">${calendarGrid()}<div class="card"><div class="day-heading">${new Date(state.date+'T12:00:00').toLocaleDateString('pt-BR',{weekday:'long'})}<strong>${new Date(state.date+'T12:00:00').toLocaleDateString('pt-BR',{day:'numeric',month:'long'})}</strong></div>${agendaItems()}</div></div>`}
+function access(){let days=['2026-12-03','2026-12-02','2026-12-01'].filter(d=>inRange(d));return `${pageHeading('Chegar bem. Voltar bem.','Mais tranquilidade em cada entrada e saída.')}${dateFilters()}<div class="summary-banner">${icon('shield')}<div><h3>${student().short} está na escola</h3><p>Último registro hoje, às 07:02 · Portaria principal</p></div>${pill('Tudo certo','green')}</div><div class="card">${days.length?days.map((d,i)=>`<div class="access-group"><h3>${longDate(d)}</h3>${i?`<div class="access-row"><div class="file-icon orange">${icon('logout')}</div><div><strong>Saída da escola</strong><p>Portaria principal</p></div><time>12:32</time></div>`:''}<div class="access-row"><div class="file-icon green">${icon('access')}</div><div><strong>Entrada na escola</strong><p>Portaria principal</p></div><time>${state.student?'07:08':'07:02'}</time></div></div>`).join(''):empty('Nenhum registro neste período','Tente consultar outras datas.','access')}</div>`}
+function grades(){let subjects=['Matemática','Língua Portuguesa','Física','Química','História','Geografia'];return `${pageHeading('Aprender é uma jornada.','Notas, presenças e conquistas em um só lugar.',btn(icon('download')+'Boletim','report','boletim','secondary'))}<div class="toolbar"><select aria-label="Ano letivo" data-change="gradeYear">${['2026','2025'].map(y=>`<option ${state.gradeYear===y?'selected':''}>${y}</option>`).join('')}</select><span class="muted small">${student().course} · ${student().class}</span></div><div class="summary-banner">${icon('star')}<div><h3>Um ciclo de boas conquistas</h3><p>Visão geral do ano letivo de ${state.gradeYear}.</p></div>${pill('Aprovado','green')}</div><div class="grid-3">${subjects.map((s,i)=>{let grade=Math.min(98,student().grade+i%3*3-(state.gradeYear==='2025'?4:0));return `<div class="card"><div class="grade-top"><h3>${s}</h3>${pill('Aprovado','green')}</div><div class="grade-number">${grade}<small> / 100</small></div><div class="progress"><span style="width:${grade}%"></span></div><div class="grade-meta"><span>Média anual</span><span>${i%3} faltas</span></div>${[1,2,3].map((n)=>`<details><summary>${n}ª etapa <strong>${n===3?grade-57:n===1?28:29},0</strong>${icon('down')}</summary><div class="detail-rows"><p><span>Avaliações</span><strong>${n===3?grade-67:18},0</strong></p><p><span>Atividades</span><strong>10,0</strong></p><p><span>Recuperação</span><span>Não necessária</span></p></div></details>`).join('')}</div>`}).join('')}</div>`}
+function docs(){let list=documents.filter(d=>inRange(d.date)&&(state.docCategory==='all'||d.category===state.docCategory)&&match(d.title,state.search));return `${pageHeading('Tudo no lugar certo.','Documentos e comunicados, sem perder nada pelo caminho.')}${dateFilters()}<div class="toolbar"><label class="search-field">${icon('search')}<input data-search="documents" value="${esc(state.search)}" placeholder="Buscar documento" aria-label="Buscar documento"></label><select data-change="docCategory" aria-label="Categoria de documento"><option value="all">Todas as categorias</option>${['Comunicados','Circulares','Pedagógico'].map(c=>`<option ${state.docCategory===c?'selected':''}>${c}</option>`).join('')}</select></div><div class="card">${list.length?list.map(d=>`<button class="list-row" data-action="document" data-id="${d.id}"><div class="file-icon">${icon('file')}</div><div class="row-copy"><strong>${d.title}</strong><p>${d.category} · ${brDate(d.date)} · PDF</p></div>${icon('download')}</button>`).join(''):empty('Não encontramos documentos','Experimente outra busca ou período.','file')}</div>`}
+function pedagogical(){let records=[{date:'2026-12-02',subject:'Língua Portuguesa',title:'Uma ideia que ganhou voz',body:`${student().short} participou com entusiasmo da roda de leitura e apresentou uma interpretação muito criativa do texto. Seguimos valorizando cada descoberta e a confiança para compartilhar ideias.`,author:'Prof.ª Helena',ico:'star',color:'purple'},{date:'2026-12-01',subject:'Matemática',title:'Aprender também é colaborar',body:'Na atividade em grupo, a turma explorou diferentes formas de resolver o mesmo desafio. Vale retomar os exercícios da página 42 para praticar em casa.',author:'Prof. André',ico:'book',color:'blue'}].filter(r=>inRange(r.date));return `${pageHeading('Pequenos passos. Grandes conquistas.','Um olhar atento para o desenvolvimento de '+student().short+'.')}${dateFilters()}<div class="stack">${records.length?records.map(r=>`<article class="card"><div style="display:flex;align-items:center;justify-content:space-between;gap:12px">${pill(icon(r.ico)+' '+r.subject,r.color)}<span class="small muted">${brDate(r.date)}</span></div><h2 style="font-size:21px;margin:20px 0 12px">${r.title}</h2><p style="color:var(--color-neutral-500);font-size:15px;line-height:1.8;max-width:780px">${r.body}</p><div class="article-meta" style="margin:22px 0 0"><span class="avatar">${r.author.includes('Helena')?'HE':'AN'}</span><span>${r.author}<br>Equipe pedagógica</span></div></article>`).join(''):empty('Nenhum registro neste período','Quando houver uma novidade, ela aparece por aqui.','book')}</div>`}
+function wall(){let ps=publications.filter(p=>(state.wallCategory==='all'||p.cat===state.wallCategory)&&match(p.title+' '+p.summary,state.search));return `${pageHeading('A escola também acontece aqui.','Novidades, encontros e histórias da nossa comunidade.')}<div class="toolbar"><label class="search-field">${icon('search')}<input data-search="wall" value="${esc(state.search)}" placeholder="O que você quer encontrar?" aria-label="Buscar no mural"></label><select data-change="wallCategory" aria-label="Categoria do mural"><option value="all">Todos os assuntos</option>${['Comunidade','Vida escolar','Comunicados'].map(c=>`<option ${state.wallCategory===c?'selected':''}>${c}</option>`).join('')}</select></div><div class="grid-2">${ps.length?ps.map(p=>`<div>${newsCard(p)}<p class="small muted" style="padding:12px 15px 20px">${p.summary}</p></div>`).join(''):empty('Nenhuma história encontrada','Tente um assunto diferente.','wall')}</div>`}
+function publication(){let p=publications.find(p=>p.id===state.detail)||publications[0],liked=state.liked.includes(p.id);return `<div class="article"><button class="back-button" data-nav="wall">${icon('back')} Voltar ao mural</button><div class="article-cover">${icon(p.icon)}</div>${pill(p.cat,'purple')}<h1>${p.title}</h1><div class="article-meta"><span class="avatar">CS</span><span>Equipe CSFX<br>${p.date} · Leitura de 2 min</span><button class="icon-button" data-action="like" data-id="${p.id}" aria-label="${liked?'Remover curtida':'Curtir publicação'}" aria-pressed="${liked}" style="color:${liked?'var(--color-red-600)':'var(--color-neutral-400)'}">${icon('heart')}</button></div><div class="article-text"><p>${p.body}</p><p>${p.extra}</p><p>São esses momentos que tornam a nossa comunidade ainda mais próxima. Esperamos você!</p><p><strong>Equipe CSFX</strong><br>Família e escola, na mesma direção.</p></div><button class="card-link" data-action="document" data-id="circular">Ver comunicado do encontro ${icon('file')}</button></div>`}
+function messages(){let list=state.conversations.filter(c=>c.student===state.student&&c.status===state.msgTab&&match(c.sector+' '+c.messages.map(m=>m.text).join(' '),state.search)&&(!state.msgFrom||c.date>=state.msgFrom)&&(!state.msgTo||c.date<=state.msgTo));return `${pageHeading('Uma conversa faz a diferença.','Um canal direto com quem acompanha '+student().short+'.',btn(icon('plus')+'Nova conversa','new-chat'))}<div class="tabs"><button class="tab ${state.msgTab==='active'?'active':''}" data-action="msg-tab" data-id="active">Em andamento</button><button class="tab ${state.msgTab==='closed'?'active':''}" data-action="msg-tab" data-id="closed">Encerradas</button></div><div class="toolbar"><label class="search-field">${icon('search')}<input value="${esc(state.search)}" data-search="messages" placeholder="Buscar conversa" aria-label="Buscar conversa"></label><button class="btn outline" data-action="message-filter">${icon('filter')} Filtrar</button></div><div class="card">${list.length?list.map(c=>`<button class="list-row" data-action="open-chat" data-id="${c.id}"><span class="file-icon">${icon('message')}</span><span class="row-copy"><strong>${c.sector}</strong><p>${esc(c.messages.at(-1)?.text||'Como podemos ajudar?')}</p></span>${icon('chevron')}</button>`).join(''):empty(state.msgTab==='active'?'Vamos conversar?':'Tudo em dia por aqui.',state.msgTab==='active'?'Escolha um setor e fale com a escola. Sua mensagem será acolhida por nossa equipe.':'As conversas encerradas ficam guardadas aqui.','message')}${!list.length&&state.msgTab==='active'?`<div style="text-align:center;margin:0 0 20px">${btn('Começar uma conversa','new-chat','','secondary')}</div>`:''}</div>`}
+function conversation(){let c=state.conversations.find(c=>c.id===state.detail&&c.student===state.student);if(!c)return messages();return `${pageHeading(c.sector,'Atendimento escolar · '+student().short,c.status==='active'?btn('Encerrar conversa','close-chat',c.id,'outline'):pill('Conversa encerrada','green'))}<button class="back-button" data-nav="messages">${icon('back')} Todas as conversas</button><div class="card conversation"><div class="chat-messages" id="chat-messages">${c.messages.map(m=>`<div class="bubble ${m.mine?'mine':''}">${esc(m.text)}<small>${m.mine?'Você':'Equipe CSFX'} · ${m.time}</small></div>`).join('')}</div>${c.status==='active'?`<form id="chat-form" class="chat-input"><input class="field" id="chat-text" required maxlength="1200" placeholder="Escreva sua mensagem…" aria-label="Sua mensagem" autocomplete="off"><button class="btn" aria-label="Enviar mensagem">${icon('send')}</button></form>`:`<p class="small muted" style="text-align:center;padding-top:20px">Esta conversa foi encerrada. Você pode iniciar um novo atendimento.</p>`}</div><p class="small muted" style="margin-top:13px">Ambiente de demonstração. As mensagens ficam apenas neste navegador.</p>`}
+function finance(){let installments=[{month:'Dezembro',abbr:'DEZ',date:'2026-12-15',status:'open',label:'A vencer',amount:1650},{month:'Novembro',abbr:'NOV',date:'2026-11-15',status:'paid',label:'Pago',amount:1650},{month:'Outubro',abbr:'OUT',date:'2026-10-15',status:'paid',label:'Pago',amount:1650}].filter(i=>state.financeFilter==='all'||state.financeFilter===i.status);return `${pageHeading('Tranquilidade para se organizar.','Mensalidades e comprovantes, com clareza.')}<div class="grid-2"><div class="card finance-balance"><div class="eyebrow">Próxima mensalidade</div><div class="balance">${money(1650)}</div><p>Vencimento em 15 de dezembro de 2026</p>${btn(icon('file')+'Ver boleto','invoice')}</div><div class="card" style="display:flex;flex-direction:column;justify-content:center;gap:15px">${icon('shield')}<h2>Tudo em dia. Mais leveza.</h2><p class="muted small">Acompanhe as parcelas e tenha seus documentos sempre à mão.</p><button class="card-link" data-nav="income_tax" style="margin-top:5px">Comprovante para imposto de renda ${icon('file')}</button></div></div><div class="section-head"><h2>Suas mensalidades</h2><select aria-label="Situação das parcelas" data-change="financeFilter"><option value="open" ${state.financeFilter==='open'?'selected':''}>Em aberto</option><option value="paid" ${state.financeFilter==='paid'?'selected':''}>Pagas</option><option value="all" ${state.financeFilter==='all'?'selected':''}>Todas</option></select></div><div class="card">${installments.map(i=>`<button class="installment" style="width:100%;text-align:left" data-action="${i.status==='open'?'invoice':'receipt'}" data-id="${i.month}"><span class="month-block"><strong>${i.abbr}</strong>2026</span><span class="installment-copy"><h3>${i.month} de 2026</h3><p>${i.status==='paid'?'Pagamento confirmado':'Vencimento em '+brDate(i.date)}</p></span><span class="installment-price">${money(i.amount)}<br>${pill(i.label,i.status==='paid'?'green':'orange')}</span></button>`).join('')}</div>`}
+function incomeTax(){return `${pageHeading('Um cuidado a menos na sua lista.','Seu demonstrativo escolar para o imposto de renda.')}<div class="toolbar"><label class="small muted" for="ir-year">Ano-calendário</label><select id="ir-year" data-change="irYear">${['2025','2024'].map(y=>`<option ${y===state.irYear?'selected':''}>${y}</option>`).join('')}</select></div><div class="card" style="max-width:690px"><div class="grade-top"><span class="file-icon">${icon('file')}</span>${pill('Disponível','green')}</div><h2 style="margin:22px 0 8px">Demonstrativo anual ${state.irYear}</h2><p class="muted small">${student().name} · Colégio São Francisco Xavier</p><div style="margin:30px 0;padding:24px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><p class="muted small">Total de despesas educacionais</p><div class="grade-number" style="margin:8px 0">${money(state.irYear==='2025'?19800:18600)}</div><p class="muted small">Referente às mensalidades do ano-calendário selecionado.</p></div>${btn(icon('download')+'Baixar demonstrativo','report','ir')}<p class="muted" style="font-size:11px;margin-top:15px">Documento demonstrativo, sem validade fiscal.</p></div>`}
+function studentCard(){return `${pageHeading('A escola vai com você.','Uma identificação prática, sempre à mão.')}<div class="card" style="max-width:650px;margin:auto;text-align:center"><button class="student-card" data-action="flip-card" aria-label="Virar carteirinha">${state.cardBack?`<div><span class="eyebrow">Identificação escolar · demonstração</span><div class="barcode"></div><small>CÓDIGO ILUSTRATIVO · SEM VALIDADE</small></div><div><strong>Um mundo de possibilidades.</strong><small>Válida para demonstração do novo aplicativo.</small></div>`:`<div style="display:flex;justify-content:space-between;align-items:center"><span class="card-brand">${brandLogo('compact')}</span>${icon('spark')}</div><div class="student-card-bottom"><span class="avatar">${student().initials}</span><div><strong>${student().name}</strong><small>${student().class}</small><small>Ano letivo 2026</small></div></div>`}</button><p class="muted small" style="margin:22px 0">Toque no cartão para ver o ${state.cardBack?'outro lado':'verso'}.</p>${btn(icon('download')+'Salvar carteirinha','download-card','','secondary')}<p class="muted" style="font-size:11px;margin-top:20px">Identificação fictícia para apresentação do conceito.</p></div>`}
+function schedule(){let weekend=[0,6].includes(new Date(state.date+'T12:00:00').getDay());let lessons=[['07:10','08:00','Matemática','André Martins','Sala 101'],['08:00','08:50','Língua Portuguesa','Helena Costa','Sala 101'],['09:10','10:00','Física','Clara Reis','Laboratório'],['10:00','10:50','História','Rafael Lima','Sala 101'],['10:50','11:40','Química','Clara Reis','Laboratório']];return `${pageHeading('O ritmo de cada dia.','A grade de aulas de '+student().short+'.')}<div class="calendar-layout">${calendarGrid()}<div class="card"><div class="day-heading">Horários da turma<strong>${longDate(state.date)}</strong></div>${weekend?empty('Um dia para recarregar','Não há aulas programadas para esta data.','leaf'):lessons.map(([start,end,subject,teacher,room],i)=>`<button class="agenda-item" data-action="lesson" data-id="${i}"><span class="time">${start}<br><span style="font-weight:400">${end}</span></span><span class="event-bar ${i%2?'green':''}"></span><span class="event-content"><strong>${subject}</strong><p>Prof. ${teacher} · ${room}</p></span></button>`).join('')}</div></div>`}
+function lessonPlan(){return `${pageHeading('Conhecer. Praticar. Descobrir.','Veja o que a turma está aprendendo.')}<div class="toolbar"><button class="btn secondary" data-action="move-day" data-id="-1" aria-label="Dia anterior">${icon('back')}</button><input type="date" value="${state.date}" data-change="date" aria-label="Data do programa"><button class="btn secondary" data-action="move-day" data-id="1" aria-label="Próximo dia">${icon('chevron')}</button></div><div class="stack">${[0,6].includes(new Date(state.date+'T12:00:00').getDay())?empty('Sem aulas neste dia','Escolha um dia de aula para ver os conteúdos.','book'):[['Matemática','Funções no nosso dia a dia','A turma vai explorar funções a partir de situações práticas. Atividade em grupo e exercícios das páginas 40 a 42.','book'],['Língua Portuguesa','Cada história tem uma voz','Roda de leitura, interpretação de texto e construção de um pequeno conto. Traga seu livro de leitura.','file'],['Física','Uma nova forma de olhar o movimento','Experimentos simples para observar velocidade e deslocamento. Atividade no laboratório.','spark']].map(([name,title,body,ico])=>`<div class="card"><div style="display:flex;gap:13px;align-items:center">${icon(ico)}${pill(name,'blue')}</div><h2 style="margin:17px 0 10px;font-size:21px">${title}</h2><p class="muted small" style="line-height:1.8">${body}</p></div>`).join('')}</div>`}
+function contacts(){return `${pageHeading('Tem sempre alguém por perto.','Escolha a melhor forma de falar com a escola.')}<div class="grid-2">${[['message','Converse pelo app','Um canal direto com a equipe da escola.','new-chat'],['phone','Atendimento da secretaria','De segunda a sexta, das 7h às 18h.','contact'],['link','Site da escola','Conheça nossos projetos e nossa comunidade.','contact'],['book','Biblioteca','Consulta ao acervo e renovação de livros.','contact']].map(([ico,title,sub,act])=>`<button class="card app-tile" data-action="${act}" data-id="${title}">${icon(ico)}<h3>${title}</h3><p>${sub}</p></button>`).join('')}</div>`}
+function links(){return `${pageHeading('Um mundo para explorar.','Todas as plataformas de aprendizagem, reunidas aqui.')}<div class="grid-2">${[['Bernoulli','Materiais, livros e atividades.','book'],['Avaliar','Avaliações e acompanhamento.','grades'],['Portal do Aluno','Sua vida acadêmica em um só lugar.','school'],['Moodle','Conteúdos e aprendizagem online.','link']].map(([name,sub,ico])=>`<button class="card app-tile" data-action="platform" data-id="${name}">${icon(ico)}<h3>${name}</h3><p>${sub}</p>${pill('Plataforma de aprendizagem','blue')}</button>`).join('')}</div>`}
+function notificationsPage(){let ns=notifications.filter(n=>match(n.title+' '+n.text,state.search));return `${pageHeading('Você sempre por dentro.','As novidades importantes chegam até você.',btn(icon('check')+'Marcar como lidas','read-all','','secondary'))}<div class="toolbar"><label class="search-field">${icon('search')}<input data-search="notifications" value="${esc(state.search)}" placeholder="Buscar nas notificações" aria-label="Buscar notificações"></label></div><div class="card">${ns.length?ns.map(n=>`<button class="list-row notification-item ${state.read.includes(n.id)?'':'unread'}" data-action="notification" data-id="${n.id}"><span class="file-icon">${icon(n.icon)}</span><span class="row-copy"><strong>${n.title}</strong><p>${n.text}</p><p style="font-size:11px;margin-top:9px">${n.time}</p></span>${!state.read.includes(n.id)?'<span class="badge-unread"></span>':''}</button>`).join(''):empty('Nada por aqui','Tente procurar outro assunto.','bell')}</div>`}
+const renders={home,calendar,access,grades,documents:docs,pedagogical,wall,publication,messages,conversation,finance,income_tax:incomeTax,student_card:studentCard,schedule,lesson_plan:lessonPlan,contacts,links,notifications:notificationsPage};
+function localISO(date){return `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,'0')}-${String(date.getDate()).padStart(2,'0')}`}
+function inRange(date){return date>=state.from&&date<=state.to}
+function match(value,q){return value.normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase().includes(q.normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase())}
+function go(page,detail='',push=true){clearTimeout(searchTimer);closeModal();state.page=renders[page]?page:'home';state.detail=detail;state.search='';if(push){let hash='#/'+state.page+(detail?'/'+encodeURIComponent(detail):'');if(location.hash!==hash)history.pushState(null,'',hash)}render();$('#main').scrollTop=0;$('#main').focus({preventScroll:true})}
+function render(){document.body.classList.remove('logged-out');if(!state.session){renderLogin();return}$('#sidebar').style.display='';$('#topbar').style.display='';$('#bottom-nav').style.display='';shell();$('#main').innerHTML='<div class="content">'+(renders[state.page]||home)()+'</div>';document.title='CSFX · '+(titles[state.page]||'Início');if(state.page==='home')initHeroCarousel();if(state.page==='conversation'){let m=$('#chat-messages');if(m)m.scrollTop=m.scrollHeight}}
+let returnFocus=null;
+function modal(title,body,wide=false,kind=''){if(!$('.modal'))returnFocus=document.activeElement;$('#modal-root').innerHTML=`<div class="modal-overlay"><section class="modal ${wide?'wide':''} ${kind}" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabindex="-1"><div class="modal-head"><h2 id="modal-title">${title}</h2><button class="modal-close" data-action="close-modal" aria-label="Fechar">${icon('close')}</button></div><div class="modal-body">${body}</div></section></div>`;document.body.classList.add('modal-open');$('.workspace').inert=true;focusModalAfterEntry()}
+function focusModalAfterEntry(){
+  const sheet=$('.modal'),overlay=$('.modal-overlay');
+  // O Safari não precisa alcançar um elemento que ainda está abaixo da tela.
+  overlay.tabIndex=-1;
+  overlay.focus({preventScroll:true});
+  const focus=()=>{if(sheet.isConnected)sheet.focus({preventScroll:true})};
+  if(getComputedStyle(sheet).animationName==='none')focus();
+  else sheet.addEventListener('animationend',e=>{if(e.target===sheet)focus()},{once:true});
+}
+function closeModal(){$('#modal-root').innerHTML='';document.body.classList.remove('modal-open');$('.workspace').inert=false;if(returnFocus?.isConnected)returnFocus.focus({preventScroll:true});returnFocus=null}
+let toastTimeout;
+function toast(text){$('#toast').textContent=text;$('#toast').classList.add('show');clearTimeout(toastTimeout);toastTimeout=setTimeout(()=>$('#toast').classList.remove('show'),3300)}
+function menu(){modal('Tudo o que você precisa.',`<div class="menu-grid">${modules.map(([id,title,ico])=>`<button class="menu-tile" data-nav="${id}">${icon(ico)}<span>${title}</span></button>`).join('')}</div><button class="refresh-menu" data-action="refresh-app"><span>Atualizar aplicativo</span><span aria-hidden="true">↻</span></button>`,false,'menu-sheet')}
+function userMenu(){modal('Minha conta',`<button class="user-logout" data-action="logout">${icon('logout')}Fazer logout</button>`)}
+function newChat(){modal('Vamos conversar?',`<p>Escolha o setor que pode ajudar você.</p><div style="margin-top:15px">${[['Acolhimento','Escuta e cuidado com a rotina.','heart'],['Bilíngue','Uma conversa sobre novas linguagens.','book'],['Ensino Médio','Aprendizagem e acompanhamento da turma.','school']].map(([s,sub,ico])=>`<button class="list-row" data-action="start-chat" data-id="${s}"><span class="file-icon">${icon(ico)}</span><span class="row-copy"><strong>${s}</strong><p>${sub}</p></span>${icon('chevron')}</button>`).join('')}</div><p style="font-size:11px;margin-top:16px">A conversa será simulada neste protótipo.</p>`)}
+function download(name,blob){let a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),10000)}
+function pdf(name,lines){let clean=s=>s.normalize('NFD').replace(/\p{Diacritic}/gu,'').replace(/[^\x20-\x7E]/g,' ').replace(/([\\()])/g,'\\$1');let contents='BT /F1 11 Tf 52 790 Td 18 TL\n'+lines.map((s,i)=>(i?'T* ':'')+'('+clean(s)+') Tj').join('\n')+'\nET';let objs=['<< /Type /Catalog /Pages 2 0 R >>','<< /Type /Pages /Kids [3 0 R] /Count 1 >>','<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>','<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>',`<< /Length ${contents.length} >>\nstream\n${contents}\nendstream`];let out='%PDF-1.4\n',offsets=[0];objs.forEach((obj,i)=>{offsets.push(out.length);out+=`${i+1} 0 obj\n${obj}\nendobj\n`});let xref=out.length;out+=`xref\n0 6\n0000000000 65535 f \n`+offsets.slice(1).map(n=>String(n).padStart(10,'0')+' 00000 n \n').join('')+`trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`;download(name,new Blob([out],{type:'application/pdf'}));toast('Documento demonstrativo baixado.')}
+function report(type){let common=['CSFX - FAMILIA & ESCOLA','PROTOTIPO - DADOS FICTICIOS - SEM VALIDADE OFICIAL','',`Estudante: ${student().name}`,`Turma: ${student().class}`,''];if(type==='boletim')pdf('csfx-boletim-demonstrativo.pdf',[...common,`Boletim - ${state.gradeYear}`,'','Disciplina                 Nota / 100',...['Matematica','Lingua Portuguesa','Fisica','Quimica','Historia','Geografia'].map((n,i)=>n.padEnd(27)+Math.min(98,student().grade+i%3*3-(state.gradeYear==='2025'?4:0))),'','Aprovado - exemplo de apresentacao de resultado.','Este documento nao representa um boletim escolar real.']);else if(type==='ir')pdf('csfx-demonstrativo-ir-'+state.irYear+'.pdf',[...common,`Demonstrativo anual - ${state.irYear}`,'Colegio Sao Francisco Xavier',`Total ilustrativo: ${money(state.irYear==='2025'?19800:18600)}`,'','Documento de demonstracao. Sem validade fiscal.']);else pdf('csfx-'+type+'-demonstracao.pdf',[...common,type==='boleto'?'Boleto de demonstracao - NAO PAGAVEL':type==='recibo'?'Comprovante demonstrativo':'Documento de demonstracao','',type==='boleto'?'Competencia: Dezembro de 2026 - Vencimento: 15/12/2026':'','Valor ilustrativo: R$ 1.650,00','','Nenhum codigo de pagamento foi gerado.','Nenhuma transacao foi realizada.'])}
+const actions={
+'hero-slide':id=>selectHero(Number(id)),
+'hero-open':id=>{const card=heroHighlights[Number(id)];if(card)go(card.route,card.detail||'')},
+'refresh-app':()=>refreshApp(),
+'viewport':()=>{document.body.classList.toggle('compact');shell()},'menu':menu,'user-menu':userMenu,'close-modal':closeModal,
+'students':()=>modal('Quem vamos acompanhar?',`<p>Escolha o estudante para ver a vida escolar.</p>${students.map((s,i)=>`<button class="list-row" data-action="choose-student" data-id="${i}"><span class="avatar student-avatar">${s.initials}</span><span class="row-copy"><strong>${s.name}</strong><p>${s.class}</p></span>${state.student===i?icon('check'):icon('chevron')}</button>`).join('')}`),
+'choose-student':id=>{state.student=Number(id);persist();closeModal();if(state.page==='conversation'){go('messages')}else{render()}toast('Acompanhando '+student().short+'.')},
+'day':date=>{state.date=date;render()},'today':()=>{state.date='2026-12-03';state.month=11;state.year=2026;render()},
+'month':id=>{let date=new Date(state.year,state.month+Number(id),1);state.month=date.getMonth();state.year=date.getFullYear();render()},
+'move-day':id=>{let d=new Date(state.date+'T12:00:00');d.setDate(d.getDate()+Number(id));state.date=localISO(d);render()},
+'reset-dates':()=>{state.from='2026-11-23';state.to='2026-12-03';render()},'publication':id=>go('publication',id),
+'like':id=>{state.liked=state.liked.includes(id)?state.liked.filter(x=>x!==id):[...state.liked,id];persist();render()},
+'new-chat':newChat,'msg-tab':id=>{state.msgTab=id;render()},
+'start-chat':sector=>{let id='chat-'+Date.now();state.conversations.push({id,student:state.student,sector,status:'active',date:'2026-12-03',messages:[{mine:false,text:`Olá, Marina! Este é o atendimento de ${sector}. Como podemos ajudar você?`,time:'09:00'}]});persist();go('conversation',id)},
+'open-chat':id=>go('conversation',id),
+'close-chat':id=>modal('Encerrar esta conversa?',`<p>O histórico continuará disponível na aba Encerradas.</p><div class="modal-actions">${btn('Continuar conversa','close-modal','','outline')}${btn('Encerrar','confirm-close-chat',id)}</div>`),
+'confirm-close-chat':id=>{let c=state.conversations.find(c=>c.id===id);if(c)c.status='closed';state.msgTab='closed';persist();go('messages');toast('Conversa encerrada.')},
+'message-filter':()=>modal('Encontrar uma conversa',`<label for="filter-search">Assunto</label><input id="filter-search" class="field" value="${esc(state.search)}" placeholder="Buscar por assunto"><div class="field-grid"><div><label for="filter-from">De</label><input type="date" id="filter-from" value="${state.msgFrom||''}"></div><div><label for="filter-to">Até</label><input type="date" id="filter-to" value="${state.msgTo||''}"></div></div><div class="modal-actions">${btn('Limpar','clear-msg-filter','','outline')}${btn('Aplicar filtros','apply-msg-filter')}</div>`),
+'apply-msg-filter':()=>{let from=$('#filter-from').value,to=$('#filter-to').value;if(from&&to&&from>to){toast('A data final precisa vir depois da inicial.');return}state.msgFrom=from;state.msgTo=to;state.search=$('#filter-search').value;closeModal();render()},
+'clear-msg-filter':()=>{state.msgFrom='';state.msgTo='';state.search='';closeModal();render()},
+'document':id=>{let d=documents.find(d=>d.id===id)||documents[0];modal(d.title,`${pill(d.category,'blue')}<p style="margin-top:19px">${d.desc}.</p><p style="margin-top:12px">Publicado em ${brDate(d.date)} pela equipe CSFX.</p><div style="padding:20px;background:var(--bg);border-radius:16px;margin-top:22px"><h3 style="font-size:16px;margin-bottom:9px">Família e escola, mais próximas.</h3><p>Este documento ilustra como os arquivos da escola podem ser consultados com facilidade. Na versão conectada, o comunicado completo estará disponível aqui.</p></div><div class="modal-actions">${btn(icon('download')+'Baixar PDF','download-document',d.id)}</div>`)},
+'download-document':id=>{let d=documents.find(d=>d.id===id);pdf('csfx-'+id+'-demonstracao.pdf',['CSFX - DOCUMENTO DEMONSTRATIVO','SEM VALIDADE OFICIAL - DADOS FICTICIOS','',d.title,`Data: ${brDate(d.date)}`,'',d.desc,'','Exemplo de comunicado escolar para apresentacao do novo aplicativo.','Familia e escola, na mesma direcao.'])},
+'report':type=>report(type),
+'invoice':()=>modal('Sua mensalidade',`<p>Dezembro de 2026 · ${student().short}</p><div class="grade-number">${money(1650)}</div><p>Vencimento em 15/12/2026.</p><div class="summary-banner" style="margin:22px 0 0">${icon('shield')}<div><h3>Boleto de demonstração</h3><p>Sem código de pagamento e sem valor de cobrança.</p></div></div><div class="modal-actions">${btn(icon('download')+'Baixar exemplo','report','boleto')}</div>`),
+'receipt':month=>modal('Pagamento confirmado',`<div class="summary-banner">${icon('check')}<div><h3>${month} de 2026</h3><p>Mensalidade de demonstração</p></div></div><div class="grade-number">${money(1650)}</div><p>Comprovante ilustrativo, sem valor financeiro.</p><div class="modal-actions">${btn(icon('download')+'Baixar exemplo','report','recibo')}</div>`),
+'flip-card':()=>{state.cardBack=!state.cardBack;render()},
+'download-card':()=>{let svg=`<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500"><rect width="800" height="500" rx="35" fill="${csfxBrand.blue}"/><circle cx="750" cy="100" r="190" fill="none" stroke="#ffffff33"/><rect x="45" y="35" width="190" height="86" rx="12" fill="white"/>${csfxBrand.compact.replace('<svg ','<svg x="55" y="45" width="170" height="66" ')}<text x="55" y="280" font-family="sans-serif" font-size="38" fill="white">${student().name}</text><text x="55" y="330" font-family="sans-serif" font-size="22" fill="#e6f0f7">${student().class} · 2026</text><text x="55" y="440" font-family="sans-serif" font-size="17" fill="#e6f0f7">DEMONSTRAÇÃO · IDENTIFICAÇÃO FICTÍCIA · SEM VALIDADE</text></svg>`;download('csfx-carteirinha-demonstracao.svg',new Blob([svg],{type:'image/svg+xml'}));toast('Carteirinha demonstrativa salva.')},
+'platform':name=>modal(name,`<div class="file-icon" style="margin-bottom:20px">${icon('link')}</div><p>Seus conteúdos de ${name}, a um toque de distância.</p><div class="card" style="background:var(--bg);margin-top:20px"><h3 style="margin-bottom:10px">Tudo pronto para aprender.</h3><p>Este é o ponto de acesso à plataforma. Na proposta conectada, você segue diretamente para seu ambiente de aprendizagem.</p></div><div class="modal-actions">${btn('Voltar às plataformas','close-modal','','secondary')}</div>`),
+'contact':name=>modal(name,`<div class="file-icon" style="margin-bottom:20px">${icon('phone')}</div><p>Conte com a nossa equipe de segunda a sexta, das 7h às 18h.</p><p style="margin-top:14px">Neste protótipo, você pode experimentar o atendimento por conversa, com mensagens simuladas.</p><div class="modal-actions">${btn(icon('message')+'Iniciar conversa','new-chat')}</div>`),
+'lesson':id=>modal(['Matemática','Língua Portuguesa','Física','História','Química'][Number(id)],`<p>${student().class} · ${longDate(state.date)}</p><p style="margin-top:18px">Veja o conteúdo e as atividades preparados para a turma.</p><div class="modal-actions"><button class="btn full" data-nav="lesson_plan">${icon('book')}Ver programa de aula</button></div>`),
+'read-all':()=>{state.read=notifications.map(n=>n.id);persist();render();toast('Todas as notificações estão lidas.')},
+'notification':id=>{let n=notifications.find(n=>n.id===id);if(!state.read.includes(id))state.read.push(id);persist();if(n.module==='wall')go('publication','encontro');else go(n.module)},
+'global-search':()=>modal('Encontre o que precisa.',`<label class="search-field">${icon('search')}<input id="global-search" placeholder="Notas, documentos, financeiro…" aria-label="Buscar serviço"></label><div id="global-results" style="margin-top:15px">${searchResults('')}</div>`),
+'logout':()=>modal('Fazer logout?',`<p>Você voltará à tela de entrada da demonstração. Suas interações ficam salvas neste navegador.</p><div class="modal-actions">${btn('Continuar no aplicativo','close-modal','','outline')}${btn('Fazer logout','confirm-logout')}</div>`),
+'confirm-logout':()=>{closeModal();state.session=false;renderLogin()},'login':()=>{state.session=true;go('home')}
+};
+function searchResults(q){let ms=modules.filter(m=>match(m[1],q));return ms.length?ms.map(([id,title,ico])=>`<button class="list-row" data-nav="${id}">${icon(ico)}<span class="row-copy"><strong>${title}</strong></span>${icon('chevron')}</button>`).join(''):empty('Nenhum serviço encontrado','Tente outro termo.')}
+function renderLogin(){document.body.classList.add('logged-out');$('#sidebar').style.display='none';$('#topbar').style.display='none';$('#bottom-nav').style.display='none';$('#main').innerHTML=`<div class="login"><div class="login-card">${brandLogo('horizontal','login-brand')}<span class="eyebrow" style="color:var(--blue)">CSFX · FAMÍLIA & ESCOLA</span><h1 style="margin-top:18px">Mais perto de<br>cada conquista.</h1><p>Uma nova forma de acompanhar a vida escolar. Mais simples, mais próxima, mais sua.</p>${btn('Entrar na demonstração','login','','full')}<small>Dados fictícios. Nenhuma senha necessária.</small></div></div>`}
+document.addEventListener('click',e=>{let nav=e.target.closest('[data-nav]');if(nav){go(nav.dataset.nav);return}let a=e.target.closest('[data-action]');if(a&&actions[a.dataset.action]){actions[a.dataset.action](a.dataset.id||'');return}if(e.target.classList.contains('modal-overlay'))closeModal()});
+document.addEventListener('change',e=>{let key=e.target.dataset.change;if(!key)return;let value=e.target.value;if(key==='from'&&value>state.to||key==='to'&&value<state.from){toast('Escolha um período com a data final após a inicial.');e.target.value=state[key];return}if(value==='')return;state[key]=value;render()});
+let searchTimer;
+document.addEventListener('input',e=>{if(e.target.id==='global-search'){$('#global-results').innerHTML=searchResults(e.target.value);return}if(e.target.dataset.search){let target=e.target,cursor=target.selectionStart,value=target.value;clearTimeout(searchTimer);searchTimer=setTimeout(()=>{state.search=value;let scroll=$('#main').scrollTop;render();let input=$('[data-search]');input.focus({preventScroll:true});input.setSelectionRange(cursor,cursor);$('#main').scrollTop=scroll},180)}});
+document.addEventListener('submit',e=>{if(e.target.id!=='chat-form')return;e.preventDefault();let text=$('#chat-text').value.trim(),c=state.conversations.find(c=>c.id===state.detail&&c.student===state.student);if(!text||!c)return;let time=new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});c.messages.push({mine:true,text,time});c.messages.push({mine:false,text:'Recebemos sua mensagem! Este atendimento é uma simulação. Na versão conectada, a equipe da escola responde por aqui.',time});persist();render();$('#chat-text').focus()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();let m=$('.modal');if(e.key==='Tab'&&m){let focusable=[...m.querySelectorAll('button,input,select,textarea,a[href]')].filter(e=>!e.disabled);let first=focusable[0],last=focusable.at(-1);if(e.shiftKey&&(document.activeElement===first||document.activeElement===m||document.activeElement===$('.modal-overlay'))){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});
+window.addEventListener('popstate',route);
+function route(){let [page,detail]=location.hash.replace(/^#\/?/,'').split('/');go(page||'home',detail?decodeURIComponent(detail):'',false)}
+if(new URLSearchParams(location.search).get('view')==='mobile')document.body.classList.add('compact');
+route();
+
+// Sem service worker: a versão é consultada na rede e o HTML recebe uma URL nova.
+const appUpdates = {
+  version: $('meta[name="csfx-build"]').content,
+  pending: '', checking: false, refreshing: false, lastCheck: 0,
+};
+function refreshIndicator(distance, label, loading=false) {
+  const indicator = $('#pull-refresh');
+  indicator.hidden = distance === 0;
+  indicator.style.top = ($('#main').offsetTop + Math.min(distance, 80) - 32) + 'px';
+  indicator.style.transform = 'translateX(-50%)';
+  indicator.classList.toggle('loading', loading);
+  if ($('#refresh-label').textContent !== label) $('#refresh-label').textContent = label;
+}
+function safeToUpdate() {
+  // Outras telas, filtros, modais e rascunhos continuam abertos até a família decidir.
+  return state.session && state.page === 'home' && $('#main').scrollTop <= 0 &&
+    !$('.modal') && !document.activeElement?.matches('input,textarea,select,[contenteditable]') &&
+    ![...document.querySelectorAll('input,textarea,[contenteditable="true"]')].some(el => (el.value || el.textContent || '').trim());
+}
+function reserveAutoUpdate(version) {
+  try {
+    const key = 'csfx-update-attempt';
+    if (sessionStorage.getItem(key) === version) return false;
+    sessionStorage.setItem(key, version);
+    return true;
+  } catch { return false; } // Sem armazenamento, mantenha a opção manual e evite loops.
+}
+async function networkResponse(url) {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 8000);
+  try {
+    const response = await fetch(url, {cache:'no-store', signal:controller.signal});
+    if (!response.ok) throw new Error('Rede indisponível');
+    // Consuma o corpo dentro do prazo, inclusive em conexões interrompidas.
+    return await response.text();
+  } finally { clearTimeout(timeout); }
+}
+async function publishedRelease() {
+  const endpoint = new URL('version.json', location.href);
+  endpoint.searchParams.set('t', Date.now());
+  const release = JSON.parse(await networkResponse(endpoint));
+  if (!/^[a-f0-9]{20}$/.test(release.version) || release.entry !== `app-${release.version}.html`) {
+    throw new Error('Versão publicada inválida');
+  }
+  return release;
+}
+async function checkAppVersion() {
+  if (!/^https?:$/.test(location.protocol) || appUpdates.version === 'development' ||
+      document.visibilityState === 'hidden' || appUpdates.checking || appUpdates.refreshing ||
+      Date.now() - appUpdates.lastCheck < 30000) return;
+  appUpdates.checking = true;
+  appUpdates.lastCheck = Date.now();
+  try {
+    const {version} = await publishedRelease();
+    if (!/^[a-f0-9]{20}$/.test(version) || version === appUpdates.version) return;
+    appUpdates.pending = version;
+    $('#update-notice').hidden = false;
+    if (safeToUpdate() && reserveAutoUpdate(version)) await refreshApp(true);
+  } catch { /* Falhas de rede não interrompem a tela já aberta. */ }
+  finally { appUpdates.checking = false; }
+}
+async function refreshApp(automatic=false) {
+  if (appUpdates.refreshing) return;
+  if (!/^https?:$/.test(location.protocol)) {
+    toast('Abra a versão online para buscar atualizações.');
+    return;
+  }
+  appUpdates.refreshing = true;
+  if (!automatic) closeModal();
+  refreshIndicator(80, 'Atualizando…', true);
+  try {
+    const current = new URL(location.href);
+    const release = appUpdates.version === 'development' ? null : await publishedRelease();
+    if (automatic && release.version !== appUpdates.pending) return;
+    const url = release ? new URL(release.entry, current) : new URL(current);
+    url.search = current.search;
+    url.hash = current.hash;
+    url.searchParams.delete('_refresh');
+    url.searchParams.set('_refresh', Date.now());
+    // Preserve a rota e o modo de visualização; nunca apague os dados locais.
+    const html = await networkResponse(url);
+    const fetchedVersion = html.match(/name="csfx-build" content="([a-f0-9]{20})"/)?.[1];
+    if (release && fetchedVersion !== release.version) throw new Error('HTML de outra versão');
+    if (automatic && !safeToUpdate()) return;
+    if (!html.includes('id="app"')) throw new Error('Resposta inválida');
+    try { sessionStorage.setItem('csfx-expected-version', release?.version || ''); } catch {}
+    location.replace(url.href);
+  } catch {
+    toast('Não foi possível atualizar. Confira sua conexão e tente novamente.');
+  } finally {
+    appUpdates.refreshing = false;
+    refreshIndicator(0, 'Puxe para atualizar');
+  }
+}
+function initPullRefresh() {
+  const main = $('#main');
+  let gesture = null;
+  const cancel = () => { gesture = null; if (!appUpdates.refreshing) refreshIndicator(0, 'Puxe para atualizar'); };
+  main.addEventListener('touchstart', e => {
+    cancel();
+    if (e.touches.length !== 1 || main.scrollTop > 0 || $('.modal') || appUpdates.refreshing ||
+        e.target.closest('input,textarea,select,button,a,[contenteditable],.chat-messages')) return;
+    gesture = {x:e.touches[0].clientX, y:e.touches[0].clientY, distance:0};
+  }, {passive:true});
+  main.addEventListener('touchmove', e => {
+    if (!gesture) return;
+    if (e.touches.length !== 1 || main.scrollTop > 0) { cancel(); return; }
+    const dx = Math.abs(e.touches[0].clientX - gesture.x);
+    const dy = e.touches[0].clientY - gesture.y;
+    if (dx > 10 && dx > Math.abs(dy) || dy < -8) { cancel(); return; }
+    if (dy < 10 || dy < dx * 1.3) return;
+    if (!e.cancelable) { cancel(); return; }
+    e.preventDefault();
+    gesture.distance = Math.min(100, dy * .45);
+    refreshIndicator(gesture.distance, gesture.distance >= 68 ? 'Solte para atualizar' : 'Puxe para atualizar');
+  }, {passive:false});
+  main.addEventListener('touchend', () => {
+    const ready = gesture?.distance >= 68;
+    cancel();
+    if (ready) refreshApp();
+  }, {passive:true});
+  main.addEventListener('touchcancel', cancel, {passive:true});
+  document.addEventListener('visibilitychange', () => {
+    cancel();
+    if (document.visibilityState === 'visible') checkAppVersion();
+  });
+  window.addEventListener('pageshow', checkAppVersion);
+}
+initPullRefresh();
+
+function confirmAppUpdate() {
+  try {
+    const expected = sessionStorage.getItem('csfx-expected-version');
+    if (!expected) return;
+    sessionStorage.removeItem('csfx-expected-version');
+    if (expected === appUpdates.version) toast('Aplicativo atualizado · versão ' + expected.slice(0,7));
+    else {
+      $('#update-notice').hidden = false;
+      toast('A atualização não foi concluída. Toque em Atualizar para tentar novamente.');
+    }
+  } catch { /* A atualização funciona também sem sessionStorage. */ }
+}
+confirmAppUpdate();
+</script>
+</body></html>

@@ -163,6 +163,7 @@ body.logged-out .workspace{grid-template-columns:1fr}body.logged-out main{paddin
 @media(max-width:600px){#toast{bottom:112px}}
 /* Modais pertencem à superfície do aplicativo, inclusive na prévia de telefone. */
 .app{position:relative}
+@supports(overflow:clip){.app{overflow:clip}}
 #modal-root{position:absolute;inset:0;z-index:20;pointer-events:none}
 .modal-overlay{position:absolute;pointer-events:auto;background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;animation:none;isolation:isolate}
 .modal-overlay::before{content:'';position:absolute;inset:0;z-index:-1;background:rgb(var(--color-blue-950-rgb) / .3);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);animation:scrim-in .48s ease-in-out both}
@@ -288,7 +289,7 @@ main{overscroll-behavior-y:contain}
 .update-notice{display:flex;gap:12px;align-items:center;justify-content:space-between;flex:none;padding:11px 20px;background:var(--color-blue-50);color:var(--color-blue-800);font-size:12px}
 .update-notice button{padding:8px 12px;border-radius:999px;background:var(--blue);color:white;font-weight:700}
 </style>
-  <meta name="csfx-build" content="9aed3205c5c1fa615d93">
+  <meta name="csfx-build" content="f3d9d23a6e5f348cce4d">
 </head>
 <body class="compact">
   <div class="app" id="app"><div class="workspace">
@@ -476,7 +477,16 @@ function match(value,q){return value.normalize('NFD').replace(/\p{Diacritic}/gu,
 function go(page,detail='',push=true){clearTimeout(searchTimer);closeModal();state.page=renders[page]?page:'home';state.detail=detail;state.search='';if(push){let hash='#/'+state.page+(detail?'/'+encodeURIComponent(detail):'');if(location.hash!==hash)history.pushState(null,'',hash)}render();$('#main').scrollTop=0;$('#main').focus({preventScroll:true})}
 function render(){document.body.classList.remove('logged-out');if(!state.session){renderLogin();return}$('#sidebar').style.display='';$('#topbar').style.display='';$('#bottom-nav').style.display='';shell();$('#main').innerHTML='<div class="content">'+(renders[state.page]||home)()+'</div>';document.title='CSFX · '+(titles[state.page]||'Início');if(state.page==='home')initHeroCarousel();if(state.page==='conversation'){let m=$('#chat-messages');if(m)m.scrollTop=m.scrollHeight}}
 let returnFocus=null;
-function modal(title,body,wide=false,kind=''){if(!$('.modal'))returnFocus=document.activeElement;$('#modal-root').innerHTML=`<div class="modal-overlay"><section class="modal ${wide?'wide':''} ${kind}" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabindex="-1"><div class="modal-head"><h2 id="modal-title">${title}</h2><button class="modal-close" data-action="close-modal" aria-label="Fechar">${icon('close')}</button></div><div class="modal-body">${body}</div></section></div>`;document.body.classList.add('modal-open');$('.workspace').inert=true;$('.modal').focus({preventScroll:true})}
+function modal(title,body,wide=false,kind=''){if(!$('.modal'))returnFocus=document.activeElement;$('#modal-root').innerHTML=`<div class="modal-overlay"><section class="modal ${wide?'wide':''} ${kind}" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabindex="-1"><div class="modal-head"><h2 id="modal-title">${title}</h2><button class="modal-close" data-action="close-modal" aria-label="Fechar">${icon('close')}</button></div><div class="modal-body">${body}</div></section></div>`;document.body.classList.add('modal-open');$('.workspace').inert=true;focusModalAfterEntry()}
+function focusModalAfterEntry(){
+  const sheet=$('.modal'),overlay=$('.modal-overlay');
+  // O Safari não precisa alcançar um elemento que ainda está abaixo da tela.
+  overlay.tabIndex=-1;
+  overlay.focus({preventScroll:true});
+  const focus=()=>{if(sheet.isConnected)sheet.focus({preventScroll:true})};
+  if(getComputedStyle(sheet).animationName==='none')focus();
+  else sheet.addEventListener('animationend',e=>{if(e.target===sheet)focus()},{once:true});
+}
 function closeModal(){$('#modal-root').innerHTML='';document.body.classList.remove('modal-open');$('.workspace').inert=false;if(returnFocus?.isConnected)returnFocus.focus({preventScroll:true});returnFocus=null}
 let toastTimeout;
 function toast(text){$('#toast').textContent=text;$('#toast').classList.add('show');clearTimeout(toastTimeout);toastTimeout=setTimeout(()=>$('#toast').classList.remove('show'),3300)}
@@ -529,7 +539,7 @@ document.addEventListener('change',e=>{let key=e.target.dataset.change;if(!key)r
 let searchTimer;
 document.addEventListener('input',e=>{if(e.target.id==='global-search'){$('#global-results').innerHTML=searchResults(e.target.value);return}if(e.target.dataset.search){let target=e.target,cursor=target.selectionStart,value=target.value;clearTimeout(searchTimer);searchTimer=setTimeout(()=>{state.search=value;let scroll=$('#main').scrollTop;render();let input=$('[data-search]');input.focus({preventScroll:true});input.setSelectionRange(cursor,cursor);$('#main').scrollTop=scroll},180)}});
 document.addEventListener('submit',e=>{if(e.target.id!=='chat-form')return;e.preventDefault();let text=$('#chat-text').value.trim(),c=state.conversations.find(c=>c.id===state.detail&&c.student===state.student);if(!text||!c)return;let time=new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});c.messages.push({mine:true,text,time});c.messages.push({mine:false,text:'Recebemos sua mensagem! Este atendimento é uma simulação. Na versão conectada, a equipe da escola responde por aqui.',time});persist();render();$('#chat-text').focus()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();let m=$('.modal');if(e.key==='Tab'&&m){let focusable=[...m.querySelectorAll('button,input,select,textarea,a[href]')].filter(e=>!e.disabled);let first=focusable[0],last=focusable.at(-1);if(e.shiftKey&&(document.activeElement===first||document.activeElement===m)){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();let m=$('.modal');if(e.key==='Tab'&&m){let focusable=[...m.querySelectorAll('button,input,select,textarea,a[href]')].filter(e=>!e.disabled);let first=focusable[0],last=focusable.at(-1);if(e.shiftKey&&(document.activeElement===first||document.activeElement===m||document.activeElement===$('.modal-overlay'))){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});
 window.addEventListener('popstate',route);
 function route(){let [page,detail]=location.hash.replace(/^#\/?/,'').split('/');go(page||'home',detail?decodeURIComponent(detail):'',false)}
 if(new URLSearchParams(location.search).get('view')==='mobile')document.body.classList.add('compact');
@@ -572,6 +582,15 @@ async function networkResponse(url) {
     return await response.text();
   } finally { clearTimeout(timeout); }
 }
+async function publishedRelease() {
+  const endpoint = new URL('version.json', location.href);
+  endpoint.searchParams.set('t', Date.now());
+  const release = JSON.parse(await networkResponse(endpoint));
+  if (!/^[a-f0-9]{20}$/.test(release.version) || release.entry !== `app-${release.version}.html`) {
+    throw new Error('Versão publicada inválida');
+  }
+  return release;
+}
 async function checkAppVersion() {
   if (!/^https?:$/.test(location.protocol) || appUpdates.version === 'development' ||
       document.visibilityState === 'hidden' || appUpdates.checking || appUpdates.refreshing ||
@@ -579,9 +598,7 @@ async function checkAppVersion() {
   appUpdates.checking = true;
   appUpdates.lastCheck = Date.now();
   try {
-    const endpoint = new URL('version.json', location.href);
-    endpoint.searchParams.set('t', Date.now());
-    const {version} = JSON.parse(await networkResponse(endpoint));
+    const {version} = await publishedRelease();
     if (!/^[a-f0-9]{20}$/.test(version) || version === appUpdates.version) return;
     appUpdates.pending = version;
     $('#update-notice').hidden = false;
@@ -599,13 +616,21 @@ async function refreshApp(automatic=false) {
   if (!automatic) closeModal();
   refreshIndicator(80, 'Atualizando…', true);
   try {
-    const url = new URL(location.href);
+    const current = new URL(location.href);
+    const release = appUpdates.version === 'development' ? null : await publishedRelease();
+    if (automatic && release.version !== appUpdates.pending) return;
+    const url = release ? new URL(release.entry, current) : new URL(current);
+    url.search = current.search;
+    url.hash = current.hash;
+    url.searchParams.delete('_refresh');
     url.searchParams.set('_refresh', Date.now());
     // Preserve a rota e o modo de visualização; nunca apague os dados locais.
     const html = await networkResponse(url);
     const fetchedVersion = html.match(/name="csfx-build" content="([a-f0-9]{20})"/)?.[1];
-    if (automatic && (fetchedVersion !== appUpdates.pending || !safeToUpdate())) return;
+    if (release && fetchedVersion !== release.version) throw new Error('HTML de outra versão');
+    if (automatic && !safeToUpdate()) return;
     if (!html.includes('id="app"')) throw new Error('Resposta inválida');
+    try { sessionStorage.setItem('csfx-expected-version', release?.version || ''); } catch {}
     location.replace(url.href);
   } catch {
     toast('Não foi possível atualizar. Confira sua conexão e tente novamente.');
@@ -649,5 +674,19 @@ function initPullRefresh() {
   window.addEventListener('pageshow', checkAppVersion);
 }
 initPullRefresh();
+
+function confirmAppUpdate() {
+  try {
+    const expected = sessionStorage.getItem('csfx-expected-version');
+    if (!expected) return;
+    sessionStorage.removeItem('csfx-expected-version');
+    if (expected === appUpdates.version) toast('Aplicativo atualizado · versão ' + expected.slice(0,7));
+    else {
+      $('#update-notice').hidden = false;
+      toast('A atualização não foi concluída. Toque em Atualizar para tentar novamente.');
+    }
+  } catch { /* A atualização funciona também sem sessionStorage. */ }
+}
+confirmAppUpdate();
 </script>
 </body></html>
