@@ -267,7 +267,21 @@ body.logged-out .workspace{grid-template-columns:1fr}body.logged-out main{paddin
 .brand-symbol{background:var(--blue)}
 .notification-dot{background:var(--color-red-500)}
 @container(max-width:700px){.mobile-menu .mobile-brand{min-width:64px;height:32px}.mobile-brand .brand-logo{width:64px;height:27px}.topbar{min-height:78px}}
+/* Atualização do app instalado: indicador sobre o conteúdo, sem mover a navegação. */
+.stage{position:relative}
+main{overscroll-behavior-y:contain}
+.pull-refresh{position:absolute;left:50%;z-index:25;display:flex;align-items:center;gap:10px;max-width:calc(100% - 32px);padding:12px 17px;border:1px solid var(--color-blue-100);border-radius:999px;background:var(--color-neutral-0);color:var(--color-blue-700);box-shadow:0 6px 24px #00375320;font-size:12px;white-space:nowrap;pointer-events:none}
+.pull-refresh[hidden],.update-notice[hidden]{display:none}
+.refresh-spinner{width:18px;height:18px;flex:none;border:2px solid var(--color-blue-100);border-top-color:var(--blue);border-radius:50%}
+.pull-refresh.loading .refresh-spinner{animation:refresh-spin .75s linear infinite}
+@keyframes refresh-spin{to{transform:rotate(360deg)}}
+.refresh-menu{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:24px;padding:17px 0;border-top:1px solid var(--color-blue-100);color:var(--blue);font-size:14px;font-weight:700;text-align:left}
+.refresh-menu>span:last-child{font-size:25px;line-height:1}
+.refresh-help{font-size:12px;color:var(--muted)}
+.update-notice{display:flex;gap:12px;align-items:center;justify-content:space-between;flex:none;padding:11px 20px;background:var(--color-blue-50);color:var(--color-blue-800);font-size:12px}
+.update-notice button{padding:8px 12px;border-radius:999px;background:var(--blue);color:white;font-weight:700}
 </style>
+  <meta name="csfx-build" content="d418092e0c4e8d3ee0f0">
 </head>
 <body class="compact">
   <div class="app" id="app"><div class="workspace">
@@ -275,6 +289,8 @@ body.logged-out .workspace{grid-template-columns:1fr}body.logged-out main{paddin
     <div class="stage">
       <div class="demo-banner"><span class="live-dot"></span> Uma nova experiência CSFX <span class="demo-caption">· Protótipo com dados fictícios</span><button data-action="viewport" id="viewport-toggle" aria-label="Alternar visualização de celular"></button></div>
       <header class="topbar" id="topbar"></header>
+      <div class="update-notice" id="update-notice" role="status" hidden><span>Uma nova versão está pronta.</span><button data-action="refresh-app">Atualizar</button></div>
+      <div class="pull-refresh" id="pull-refresh" role="status" aria-live="polite" hidden><span class="refresh-spinner" aria-hidden="true"></span><span id="refresh-label">Puxe para atualizar</span></div>
       <main id="main" tabindex="-1"></main>
       <nav class="bottom-nav" id="bottom-nav" aria-label="Navegação principal"></nav>
     </div>
@@ -457,7 +473,7 @@ function modal(title,body,wide=false,kind=''){if(!$('.modal'))returnFocus=docume
 function closeModal(){$('#modal-root').innerHTML='';document.body.classList.remove('modal-open');$('.workspace').inert=false;if(returnFocus?.isConnected)returnFocus.focus({preventScroll:true});returnFocus=null}
 let toastTimeout;
 function toast(text){$('#toast').textContent=text;$('#toast').classList.add('show');clearTimeout(toastTimeout);toastTimeout=setTimeout(()=>$('#toast').classList.remove('show'),3300)}
-function menu(){modal('Tudo o que você precisa.',`<div class="menu-grid">${modules.map(([id,title,ico])=>`<button class="menu-tile" data-nav="${id}">${icon(ico)}${title}</button>`).join('')}</div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:24px"><span class="small muted">Marina Oliveira · Responsável</span><button class="text-button" data-action="logout">Sair</button></div>`,false,'menu-sheet')}
+function menu(){modal('Tudo o que você precisa.',`<div class="menu-grid">${modules.map(([id,title,ico])=>`<button class="menu-tile" data-nav="${id}">${icon(ico)}${title}</button>`).join('')}</div><button class="refresh-menu" data-action="refresh-app"><span>Atualizar aplicativo</span><span aria-hidden="true">↻</span></button><p class="refresh-help">No início da página, puxe para baixo para atualizar.</p><div style="display:flex;justify-content:space-between;align-items:center;margin-top:24px"><span class="small muted">Marina Oliveira · Responsável</span><button class="text-button" data-action="logout">Sair</button></div>`,false,'menu-sheet')}
 function newChat(){modal('Vamos conversar?',`<p>Escolha o setor que pode ajudar você.</p><div style="margin-top:15px">${[['Acolhimento','Escuta e cuidado com a rotina.','heart'],['Bilíngue','Uma conversa sobre novas linguagens.','book'],['Ensino Médio','Aprendizagem e acompanhamento da turma.','school']].map(([s,sub,ico])=>`<button class="list-row" data-action="start-chat" data-id="${s}"><span class="file-icon">${icon(ico)}</span><span class="row-copy"><strong>${s}</strong><p>${sub}</p></span>${icon('chevron')}</button>`).join('')}</div><p style="font-size:11px;margin-top:16px">A conversa será simulada neste protótipo.</p>`)}
 function download(name,blob){let a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),10000)}
 function pdf(name,lines){let clean=s=>s.normalize('NFD').replace(/\p{Diacritic}/gu,'').replace(/[^\x20-\x7E]/g,' ').replace(/([\\()])/g,'\\$1');let contents='BT /F1 11 Tf 52 790 Td 18 TL\n'+lines.map((s,i)=>(i?'T* ':'')+'('+clean(s)+') Tj').join('\n')+'\nET';let objs=['<< /Type /Catalog /Pages 2 0 R >>','<< /Type /Pages /Kids [3 0 R] /Count 1 >>','<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>','<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>',`<< /Length ${contents.length} >>\nstream\n${contents}\nendstream`];let out='%PDF-1.4\n',offsets=[0];objs.forEach((obj,i)=>{offsets.push(out.length);out+=`${i+1} 0 obj\n${obj}\nendobj\n`});let xref=out.length;out+=`xref\n0 6\n0000000000 65535 f \n`+offsets.slice(1).map(n=>String(n).padStart(10,'0')+' 00000 n \n').join('')+`trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`;download(name,new Blob([out],{type:'application/pdf'}));toast('Documento demonstrativo baixado.')}
@@ -465,6 +481,7 @@ function report(type){let common=['CSFX - FAMILIA & ESCOLA','PROTOTIPO - DADOS F
 const actions={
 'hero-slide':id=>selectHero(Number(id)),
 'hero-open':id=>{const card=heroHighlights[Number(id)];if(card)go(card.route,card.detail||'')},
+'refresh-app':()=>refreshApp(),
 'viewport':()=>{document.body.classList.toggle('compact');shell()},'menu':menu,'close-modal':closeModal,
 'students':()=>modal('Quem vamos acompanhar?',`<p>Escolha o estudante para ver a vida escolar.</p>${students.map((s,i)=>`<button class="list-row" data-action="choose-student" data-id="${i}"><span class="avatar student-avatar">${s.initials}</span><span class="row-copy"><strong>${s.name}</strong><p>${s.class}</p></span>${state.student===i?icon('check'):icon('chevron')}</button>`).join('')}`),
 'choose-student':id=>{state.student=Number(id);persist();closeModal();if(state.page==='conversation'){go('messages')}else{render()}toast('Acompanhando '+student().short+'.')},
@@ -509,5 +526,120 @@ window.addEventListener('popstate',route);
 function route(){let [page,detail]=location.hash.replace(/^#\/?/,'').split('/');go(page||'home',detail?decodeURIComponent(detail):'',false)}
 if(new URLSearchParams(location.search).get('view')==='mobile')document.body.classList.add('compact');
 route();
+
+// Sem service worker: a versão é consultada na rede e o HTML recebe uma URL nova.
+const appUpdates = {
+  version: $('meta[name="csfx-build"]').content,
+  pending: '', checking: false, refreshing: false, lastCheck: 0,
+};
+function refreshIndicator(distance, label, loading=false) {
+  const indicator = $('#pull-refresh');
+  indicator.hidden = distance === 0;
+  indicator.style.top = ($('#main').offsetTop + Math.min(distance, 80) - 32) + 'px';
+  indicator.style.transform = 'translateX(-50%)';
+  indicator.classList.toggle('loading', loading);
+  if ($('#refresh-label').textContent !== label) $('#refresh-label').textContent = label;
+}
+function safeToUpdate() {
+  // Outras telas, filtros, modais e rascunhos continuam abertos até a família decidir.
+  return state.session && state.page === 'home' && $('#main').scrollTop <= 0 &&
+    !$('.modal') && !document.activeElement?.matches('input,textarea,select,[contenteditable]') &&
+    ![...document.querySelectorAll('input,textarea,[contenteditable="true"]')].some(el => (el.value || el.textContent || '').trim());
+}
+function reserveAutoUpdate(version) {
+  try {
+    const key = 'csfx-update-attempt';
+    if (sessionStorage.getItem(key) === version) return false;
+    sessionStorage.setItem(key, version);
+    return true;
+  } catch { return false; } // Sem armazenamento, mantenha a opção manual e evite loops.
+}
+async function networkResponse(url) {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 8000);
+  try {
+    const response = await fetch(url, {cache:'no-store', signal:controller.signal});
+    if (!response.ok) throw new Error('Rede indisponível');
+    // Consuma o corpo dentro do prazo, inclusive em conexões interrompidas.
+    return await response.text();
+  } finally { clearTimeout(timeout); }
+}
+async function checkAppVersion() {
+  if (!/^https?:$/.test(location.protocol) || appUpdates.version === 'development' ||
+      document.visibilityState === 'hidden' || appUpdates.checking || appUpdates.refreshing ||
+      Date.now() - appUpdates.lastCheck < 30000) return;
+  appUpdates.checking = true;
+  appUpdates.lastCheck = Date.now();
+  try {
+    const endpoint = new URL('version.json', location.href);
+    endpoint.searchParams.set('t', Date.now());
+    const {version} = JSON.parse(await networkResponse(endpoint));
+    if (!/^[a-f0-9]{20}$/.test(version) || version === appUpdates.version) return;
+    appUpdates.pending = version;
+    $('#update-notice').hidden = false;
+    if (safeToUpdate() && reserveAutoUpdate(version)) await refreshApp(true);
+  } catch { /* Falhas de rede não interrompem a tela já aberta. */ }
+  finally { appUpdates.checking = false; }
+}
+async function refreshApp(automatic=false) {
+  if (appUpdates.refreshing) return;
+  if (!/^https?:$/.test(location.protocol)) {
+    toast('Abra a versão online para buscar atualizações.');
+    return;
+  }
+  appUpdates.refreshing = true;
+  if (!automatic) closeModal();
+  refreshIndicator(80, 'Atualizando…', true);
+  try {
+    const url = new URL(location.href);
+    url.searchParams.set('_refresh', Date.now());
+    // Preserve a rota e o modo de visualização; nunca apague os dados locais.
+    const html = await networkResponse(url);
+    const fetchedVersion = html.match(/name="csfx-build" content="([a-f0-9]{20})"/)?.[1];
+    if (automatic && (fetchedVersion !== appUpdates.pending || !safeToUpdate())) return;
+    if (!html.includes('id="app"')) throw new Error('Resposta inválida');
+    location.replace(url.href);
+  } catch {
+    toast('Não foi possível atualizar. Confira sua conexão e tente novamente.');
+  } finally {
+    appUpdates.refreshing = false;
+    refreshIndicator(0, 'Puxe para atualizar');
+  }
+}
+function initPullRefresh() {
+  const main = $('#main');
+  let gesture = null;
+  const cancel = () => { gesture = null; if (!appUpdates.refreshing) refreshIndicator(0, 'Puxe para atualizar'); };
+  main.addEventListener('touchstart', e => {
+    cancel();
+    if (e.touches.length !== 1 || main.scrollTop > 0 || $('.modal') || appUpdates.refreshing ||
+        e.target.closest('input,textarea,select,button,a,[contenteditable],.chat-messages')) return;
+    gesture = {x:e.touches[0].clientX, y:e.touches[0].clientY, distance:0};
+  }, {passive:true});
+  main.addEventListener('touchmove', e => {
+    if (!gesture) return;
+    if (e.touches.length !== 1 || main.scrollTop > 0) { cancel(); return; }
+    const dx = Math.abs(e.touches[0].clientX - gesture.x);
+    const dy = e.touches[0].clientY - gesture.y;
+    if (dx > 10 && dx > Math.abs(dy) || dy < -8) { cancel(); return; }
+    if (dy < 10 || dy < dx * 1.3) return;
+    if (!e.cancelable) { cancel(); return; }
+    e.preventDefault();
+    gesture.distance = Math.min(100, dy * .45);
+    refreshIndicator(gesture.distance, gesture.distance >= 68 ? 'Solte para atualizar' : 'Puxe para atualizar');
+  }, {passive:false});
+  main.addEventListener('touchend', () => {
+    const ready = gesture?.distance >= 68;
+    cancel();
+    if (ready) refreshApp();
+  }, {passive:true});
+  main.addEventListener('touchcancel', cancel, {passive:true});
+  document.addEventListener('visibilitychange', () => {
+    cancel();
+    if (document.visibilityState === 'visible') checkAppVersion();
+  });
+  window.addEventListener('pageshow', checkAppVersion);
+}
+initPullRefresh();
 </script>
 </body></html>
