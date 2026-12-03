@@ -164,7 +164,7 @@ body.logged-out .workspace{grid-template-columns:1fr}body.logged-out main{paddin
 /* Modais pertencem à superfície do aplicativo, inclusive na prévia de telefone. */
 .app{position:relative}
 #modal-root{position:absolute;inset:0;z-index:20;pointer-events:none}
-.modal-overlay{position:absolute;pointer-events:auto}
+.modal-overlay{position:absolute;pointer-events:auto;-webkit-backdrop-filter:blur(5px)}
 .modal-body{min-width:0}
 @container (max-width:700px){
   .modal-overlay{padding:0;align-items:flex-end}
@@ -173,7 +173,8 @@ body.logged-out .workspace{grid-template-columns:1fr}body.logged-out main{paddin
   .modal-head{margin-bottom:22px}
   .modal-close{width:42px;height:42px;flex:none}
   .modal.menu-sheet{
-    height:100%;max-height:100%;border-radius:0;
+    height:calc(100% - max(44px,env(safe-area-inset-top) + 12px));max-height:calc(100% - max(44px,env(safe-area-inset-top) + 12px));border-radius:30px 30px 0 0;
+    animation:menu-rise .58s cubic-bezier(.2,.65,.25,1);
     display:flex;flex-direction:column;overflow:hidden;
     padding:13px 22px max(24px,env(safe-area-inset-bottom));
     background:var(--color-neutral-50);
@@ -182,12 +183,15 @@ body.logged-out .workspace{grid-template-columns:1fr}body.logged-out main{paddin
   .menu-sheet .modal-head{flex:none;align-items:flex-start;padding:0 2px 20px;margin-bottom:0;border-bottom:1px solid var(--line)}
   .menu-sheet .modal-head h2{max-width:235px;font-size:28px;line-height:1.25}
   .menu-sheet .modal-body{overflow-y:auto;overscroll-behavior:contain;flex:1;min-height:0;padding:22px 2px 5px;scrollbar-width:thin}
-  .menu-sheet .menu-grid{gap:10px}
+  .menu-sheet .menu-grid{gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .menu-sheet .menu-tile{min-width:0}
+  .menu-sheet .menu-tile span{min-width:0;overflow-wrap:anywhere;hyphens:auto}
   .menu-sheet .menu-tile{background:#fff;min-height:83px;padding:16px 14px;gap:12px;border-radius:18px;font-size:13px;line-height:1.4}
   .menu-sheet .menu-tile .icon{width:22px;height:22px;flex:none}
   .menu-sheet .menu-tile:active{background:var(--lavender)}
   .modal-actions{flex-wrap:wrap}
 }
+@keyframes menu-rise{from{transform:translateY(100%)}to{transform:translateY(0)}}
 @keyframes sheet-rise{from{opacity:.6;transform:translateY(100%)}to{opacity:1;transform:translateY(0)}}
 /* Destaques: rolagem nativa por toque, arraste com mouse e controles de teclado. */
 .hero-carousel{min-width:0;max-width:100%}
@@ -277,11 +281,17 @@ main{overscroll-behavior-y:contain}
 @keyframes refresh-spin{to{transform:rotate(360deg)}}
 .refresh-menu{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:24px;padding:17px 0;border-top:1px solid var(--color-blue-100);color:var(--blue);font-size:14px;font-weight:700;text-align:left}
 .refresh-menu>span:last-child{font-size:25px;line-height:1}
-.refresh-help{font-size:12px;color:var(--muted)}
+.menu-account{margin-top:18px;padding:20px;border:1px solid var(--line);border-radius:20px;background:var(--color-neutral-0)}
+.menu-account-label{display:block;font-size:11px;font-weight:600;color:var(--muted);margin-bottom:14px}
+.menu-account-person{display:flex;align-items:center;gap:12px}
+.menu-account-person strong{font-size:14px}
+.menu-logout{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:46px;margin-top:18px;border:1px solid var(--color-red-200);border-radius:13px;color:var(--color-red-700);font-size:14px;font-weight:600}
+.menu-logout .icon{width:19px;height:19px}
+.menu-logout:active{background:var(--color-red-50)}
 .update-notice{display:flex;gap:12px;align-items:center;justify-content:space-between;flex:none;padding:11px 20px;background:var(--color-blue-50);color:var(--color-blue-800);font-size:12px}
 .update-notice button{padding:8px 12px;border-radius:999px;background:var(--blue);color:white;font-weight:700}
 </style>
-  <meta name="csfx-build" content="d418092e0c4e8d3ee0f0">
+  <meta name="csfx-build" content="946a67a9b3ead81d35da">
 </head>
 <body class="compact">
   <div class="app" id="app"><div class="workspace">
@@ -328,7 +338,7 @@ function dateFilters(){return `<div class="toolbar"><input type="date" aria-labe
 function brandLogo(variant='horizontal',className=''){return `<span class="brand-logo ${className}">${csfxBrand[variant]}</span>`}
 function shell(){
 const groups=[['Seu dia',modules.slice(0,4)],['Vida escolar',modules.slice(4,10)],['Serviços',modules.slice(10)]];
-$('#sidebar').innerHTML=`<div class="brand">${brandLogo()}</div>${groups.map(([label,items])=>`<div class="nav-group"><div class="nav-label">${label}</div>${items.map(([id,title,ico])=>`<button class="nav-item ${state.page===id?'active':''}" data-nav="${id}" ${state.page===id?'aria-current="page"':''}>${icon(ico)}${title}${id==='messages'&&state.conversations.filter(c=>c.status==='active'&&c.student===state.student).length?`<span class="nav-count">${state.conversations.filter(c=>c.status==='active'&&c.student===state.student).length}</span>`:''}</button>`).join('')}</div>`).join('')}<div class="sidebar-bottom"><div class="guardian"><div class="avatar">MO</div><div><strong>Marina Oliveira</strong><small>Responsável</small></div><button aria-label="Sair da demonstração" data-action="logout" style="margin-left:auto;color:#9ca4b4">${icon('logout')}</button></div></div>`;
+$('#sidebar').innerHTML=`<div class="brand">${brandLogo()}</div>${groups.map(([label,items])=>`<div class="nav-group"><div class="nav-label">${label}</div>${items.map(([id,title,ico])=>`<button class="nav-item ${state.page===id?'active':''}" data-nav="${id}" ${state.page===id?'aria-current="page"':''}>${icon(ico)}${title}${id==='messages'&&state.conversations.filter(c=>c.status==='active'&&c.student===state.student).length?`<span class="nav-count">${state.conversations.filter(c=>c.status==='active'&&c.student===state.student).length}</span>`:''}</button>`).join('')}</div>`).join('')}<div class="sidebar-bottom"><div class="guardian"><div class="avatar">MO</div><div><strong>Marina Oliveira</strong><small>Responsável</small></div><button aria-label="Fazer logout" data-action="logout" style="margin-left:auto;color:#9ca4b4">${icon('logout')}</button></div></div>`;
 $('#topbar').innerHTML=`<div class="breadcrumb">Família <span>/</span> <strong>${titles[state.page]||'Início'}</strong></div><div class="mobile-menu"><button class="mobile-brand" data-nav="home" aria-label="Ir para início">${brandLogo('compact')}</button></div><div class="top-actions"><button class="icon-button search-top" data-action="global-search" aria-label="Buscar no aplicativo">${icon('search')}</button><button class="icon-button" data-nav="notifications" aria-label="Notificações">${icon('bell')}${state.read.length<notifications.length?'<span class="notification-dot"></span>':''}</button><button class="student-switch" data-action="students" aria-label="Trocar estudante"><span class="avatar student-avatar">${student().initials}</span><span class="student-info"><strong>${student().name}</strong><small>${student().class}</small></span>${icon('down')}</button><button class="icon-button mobile-menu" data-action="menu" aria-label="Abrir todos os serviços">${icon('menu')}</button></div>`;
 const nav=[['home','Início','home'],['calendar','Agenda','calendar'],['messages','Conversas','message'],['grades','Notas','grades'],['menu','Mais','more']];
 const activeTab=nav.some(([id])=>id===state.page)?state.page:state.page==='conversation'?'messages':state.page==='lesson_plan'?'calendar':'menu';
@@ -473,7 +483,7 @@ function modal(title,body,wide=false,kind=''){if(!$('.modal'))returnFocus=docume
 function closeModal(){$('#modal-root').innerHTML='';document.body.classList.remove('modal-open');$('.workspace').inert=false;if(returnFocus?.isConnected)returnFocus.focus({preventScroll:true});returnFocus=null}
 let toastTimeout;
 function toast(text){$('#toast').textContent=text;$('#toast').classList.add('show');clearTimeout(toastTimeout);toastTimeout=setTimeout(()=>$('#toast').classList.remove('show'),3300)}
-function menu(){modal('Tudo o que você precisa.',`<div class="menu-grid">${modules.map(([id,title,ico])=>`<button class="menu-tile" data-nav="${id}">${icon(ico)}${title}</button>`).join('')}</div><button class="refresh-menu" data-action="refresh-app"><span>Atualizar aplicativo</span><span aria-hidden="true">↻</span></button><p class="refresh-help">No início da página, puxe para baixo para atualizar.</p><div style="display:flex;justify-content:space-between;align-items:center;margin-top:24px"><span class="small muted">Marina Oliveira · Responsável</span><button class="text-button" data-action="logout">Sair</button></div>`,false,'menu-sheet')}
+function menu(){modal('Tudo o que você precisa.',`<div class="menu-grid">${modules.map(([id,title,ico])=>`<button class="menu-tile" data-nav="${id}">${icon(ico)}<span>${title}</span></button>`).join('')}</div><button class="refresh-menu" data-action="refresh-app"><span>Atualizar aplicativo</span><span aria-hidden="true">↻</span></button><section class="menu-account" aria-label="Conta do responsável"><span class="menu-account-label">Conta do responsável</span><div class="menu-account-person"><span class="avatar" aria-hidden="true">MO</span><strong>Marina Oliveira</strong></div><button class="menu-logout" data-action="logout">${icon('logout')}Fazer logout</button></section>`,false,'menu-sheet')}
 function newChat(){modal('Vamos conversar?',`<p>Escolha o setor que pode ajudar você.</p><div style="margin-top:15px">${[['Acolhimento','Escuta e cuidado com a rotina.','heart'],['Bilíngue','Uma conversa sobre novas linguagens.','book'],['Ensino Médio','Aprendizagem e acompanhamento da turma.','school']].map(([s,sub,ico])=>`<button class="list-row" data-action="start-chat" data-id="${s}"><span class="file-icon">${icon(ico)}</span><span class="row-copy"><strong>${s}</strong><p>${sub}</p></span>${icon('chevron')}</button>`).join('')}</div><p style="font-size:11px;margin-top:16px">A conversa será simulada neste protótipo.</p>`)}
 function download(name,blob){let a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),10000)}
 function pdf(name,lines){let clean=s=>s.normalize('NFD').replace(/\p{Diacritic}/gu,'').replace(/[^\x20-\x7E]/g,' ').replace(/([\\()])/g,'\\$1');let contents='BT /F1 11 Tf 52 790 Td 18 TL\n'+lines.map((s,i)=>(i?'T* ':'')+'('+clean(s)+') Tj').join('\n')+'\nET';let objs=['<< /Type /Catalog /Pages 2 0 R >>','<< /Type /Pages /Kids [3 0 R] /Count 1 >>','<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>','<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>',`<< /Length ${contents.length} >>\nstream\n${contents}\nendstream`];let out='%PDF-1.4\n',offsets=[0];objs.forEach((obj,i)=>{offsets.push(out.length);out+=`${i+1} 0 obj\n${obj}\nendobj\n`});let xref=out.length;out+=`xref\n0 6\n0000000000 65535 f \n`+offsets.slice(1).map(n=>String(n).padStart(10,'0')+' 00000 n \n').join('')+`trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`;download(name,new Blob([out],{type:'application/pdf'}));toast('Documento demonstrativo baixado.')}
@@ -511,7 +521,7 @@ const actions={
 'read-all':()=>{state.read=notifications.map(n=>n.id);persist();render();toast('Todas as notificações estão lidas.')},
 'notification':id=>{let n=notifications.find(n=>n.id===id);if(!state.read.includes(id))state.read.push(id);persist();if(n.module==='wall')go('publication','encontro');else go(n.module)},
 'global-search':()=>modal('Encontre o que precisa.',`<label class="search-field">${icon('search')}<input id="global-search" placeholder="Notas, documentos, financeiro…" aria-label="Buscar serviço"></label><div id="global-results" style="margin-top:15px">${searchResults('')}</div>`),
-'logout':()=>modal('Até logo, Marina.',`<p>Quer sair da demonstração? Suas interações ficam salvas neste navegador.</p><div class="modal-actions">${btn('Continuar','close-modal','','outline')}${btn('Sair','confirm-logout')}</div>`),
+'logout':()=>modal('Fazer logout?',`<p>Você voltará à tela de entrada da demonstração. Suas interações ficam salvas neste navegador.</p><div class="modal-actions">${btn('Continuar no aplicativo','close-modal','','outline')}${btn('Fazer logout','confirm-logout')}</div>`),
 'confirm-logout':()=>{closeModal();state.session=false;renderLogin()},'login':()=>{state.session=true;go('home')}
 };
 function searchResults(q){let ms=modules.filter(m=>match(m[1],q));return ms.length?ms.map(([id,title,ico])=>`<button class="list-row" data-nav="${id}">${icon(ico)}<span class="row-copy"><strong>${title}</strong></span>${icon('chevron')}</button>`).join(''):empty('Nenhum serviço encontrado','Tente outro termo.')}
