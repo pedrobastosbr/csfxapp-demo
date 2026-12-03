@@ -23,7 +23,9 @@ body.logged-out .workspace{grid-template-columns:1fr}body.logged-out main{paddin
   .bottom-nav{
     position:absolute;left:14px;right:14px;
     bottom:max(15px,env(safe-area-inset-bottom));
-    min-height:76px;padding:8px;gap:0;
+    --nav-inset:8px;
+    display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
+    min-height:76px;padding:var(--nav-inset);gap:0;
     border:1px solid rgba(255,255,255,.8);border-radius:40px;
     background:linear-gradient(145deg,rgba(255,255,255,.78),rgba(245,247,255,.52));
     -webkit-backdrop-filter:blur(26px) saturate(185%);
@@ -33,7 +35,9 @@ body.logged-out .workspace{grid-template-columns:1fr}body.logged-out main{paddin
   }
   .bottom-nav::before{
     content:'';position:absolute;z-index:-1;pointer-events:none;
-    top:7px;bottom:7px;left:7px;width:calc((100% - 14px) / 5);
+    box-sizing:border-box;
+    top:var(--nav-inset);bottom:var(--nav-inset);left:var(--nav-inset);
+    width:calc((100% - 2 * var(--nav-inset)) / 5);
     border-radius:31px;background:linear-gradient(145deg,rgba(255,255,255,.9),rgba(213,221,255,.64));
     border:1px solid rgba(255,255,255,.9);
     box-shadow:0 2px 7px rgba(49,67,130,.09),inset 0 1px 2px #fff;
