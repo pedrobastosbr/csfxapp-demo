@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-sheet-motion="smooth">
 <head>
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#016eae"><meta name="description" content="Uma nova experiência entre família e escola. Protótipo navegável CSFX com dados fictícios.">
@@ -288,8 +288,17 @@ main{overscroll-behavior-y:contain}
 .user-logout:active{background:var(--color-red-50)}
 .update-notice{display:flex;gap:12px;align-items:center;justify-content:space-between;flex:none;padding:11px 20px;background:var(--color-blue-50);color:var(--color-blue-800);font-size:12px}
 .update-notice button{padding:8px 12px;border-radius:999px;background:var(--blue);color:white;font-weight:700}
+
+/* Escolha explícita do proprietário para esta demonstração: animar as folhas
+   mesmo com Reduzir Movimento no iPhone. As demais animações seguem o sistema. */
+@media(prefers-reduced-motion:reduce){
+  @container(max-width:700px){
+    html[data-sheet-motion="smooth"] .modal{animation:sheet-rise .68s cubic-bezier(.4,0,.2,1) both!important}
+    html[data-sheet-motion="smooth"] .modal-overlay::before{animation:scrim-in .48s ease-in-out both!important}
+  }
+}
 </style>
-  <meta name="csfx-build" content="f3d9d23a6e5f348cce4d">
+  <meta name="csfx-build" content="c0d2e15bb38bc633481f">
 </head>
 <body class="compact">
   <div class="app" id="app"><div class="workspace">
