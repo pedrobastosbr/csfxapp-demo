@@ -339,7 +339,9 @@ html[data-theme="dark"] .pull-refresh{background:var(--surface);color:var(--acce
 html[data-theme="dark"] .update-notice{background:var(--lavender);color:var(--ink)}
 html[data-theme="dark"] .modal.menu-sheet{background:var(--bg)}
 html[data-theme="dark"] .bubble.mine{background:var(--blue);color:white}
-html[data-theme="dark"] .brand-logo{background:white;border-radius:5px}
+/* Variante autorizada para fundos escuros: azul vira branco; vermelhos intactos. */
+html[data-theme="dark"] :is(.brand-logo,.card-brand){background:transparent}
+html[data-theme="dark"] .brand-logo svg [fill="#016eae"]{fill:var(--color-neutral-0)}
 html[data-theme="dark"] .student-card .avatar{background:rgb(var(--color-neutral-0-rgb) / .125);color:white}
 @container(max-width:700px){
   html[data-theme="dark"] .bottom-nav{background:rgb(var(--color-neutral-900-rgb) / .94);border-color:var(--line);box-shadow:0 12px 34px #0005,inset 0 1px 0 rgb(var(--color-neutral-300-rgb) / .15)}
@@ -349,7 +351,7 @@ html[data-theme="dark"] .student-card .avatar{background:rgb(var(--color-neutral
 
 html[data-theme="dark"] .hero .pill{background:rgb(var(--color-neutral-0-rgb) / .094);color:white}
 </style>
-  <meta name="csfx-build" content="1adac92d5e4f6fd01b77">
+  <meta name="csfx-build" content="c7df99edc995962253ee">
 </head>
 <body class="compact">
   <div class="app" id="app"><div class="workspace">
